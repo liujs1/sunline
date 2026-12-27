@@ -1,6 +1,6 @@
 import { loadScene } from './scene.js';
 import { rasterize } from './raster.js';
-import { composite, loadSky } from './sky.js';
+import { composite, footprints, loadSky } from './sky.js';
 import { fieldOfView, focalPixels, RAD, apparentAltitude } from './optics.js';
 import { wrap, atMinute, skyAt, bodyName } from './planning.js';
 import { dailyTrack, isDeep } from './timeline.js';
@@ -209,7 +209,13 @@ function paint(quick) {
     canvas.height = height;
   }
   const sun = solar();
-  const { visible, open, altitude } = composite(ctx, frame, sun, { ...settings, quick });
+  const { visible, open, altitude, footprint } = composite(ctx, frame, sun, { ...settings, quick });
+  if (footprints[settings.body]) {
+    $('extent').textContent = footprint
+      ? '长轴约为画宽的 ' + (footprint.widthRatio * 100).toFixed(1) + '%' +
+        (footprint.clipped ? ' · 轮廓超出画面' : '')
+      : '星系在画外';
+  }
   const body = skyAt(settings.body, sun.at, settings.camera);
   $('position').textContent =
     bodyName(settings.body) + ' · 方位 ' + body.azimuth.toFixed(1) + '° · 高度 ' + altitude.toFixed(1) + '°';
@@ -339,6 +345,10 @@ $('thirds').onclick = () => {
   grid.hidden = !grid.hidden;
   $('thirds').setAttribute('aria-pressed', !grid.hidden);
 };
+$('outline').onchange = () => {
+  settings.outline = $('outline').checked;
+  redraw();
+};
 for (const button of dialog.querySelectorAll('[data-crop]')) {
   button.onclick = () => {
     settings.crop = +button.dataset.crop;
@@ -418,12 +428,12 @@ export async function openFinder(state, save, onDirection) {
   $('bookmark').disabled = $('download').disabled = true;
   $('bookmark').onclick = () => {
     if (!scene) return;
-    const { focal, crop, yaw, pitch, eye } = settings;
+    const { focal, crop, yaw, pitch, eye, trees, outline } = settings;
     const minutes = (+solar().at - Date.parse(plan.date + 'T00:00:00+08:00')) / 60000;
     feedback(
       save({
         minutes,
-        frame: { focal, crop, yaw, pitch, eye, trees: settings.trees, grid: !grid.hidden },
+        frame: { focal, crop, yaw, pitch, eye, trees, grid: !grid.hidden, outline },
       }),
     );
   };
@@ -464,6 +474,14 @@ export async function openFinder(state, save, onDirection) {
     pitch: 0,
   });
   grid.hidden = !saved.grid;
+  const axes = footprints[state.body];
+  $('galaxy').hidden = !axes;
+  settings.outline = axes ? saved.outline ?? true : undefined;
+  if (axes) {
+    $('angular-size').textContent = state.body.toUpperCase() + ' · ' + axes[0] + '′ × ' + axes[1] + '′';
+    $('outline').checked = settings.outline;
+    $('extent').textContent = '';
+  }
   settings.trees = saved.trees ?? true;
   $('trees').setAttribute('aria-pressed', settings.trees);
   $('tree-info').textContent = '';

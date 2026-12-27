@@ -1,7 +1,9 @@
 import {
   Body,
+  C_AUDAY,
   DefineStar,
   Equator,
+  HelioState,
   Horizon,
   HorizonFromVector,
   Illumination,
@@ -66,6 +68,13 @@ export function equatorial(raHours, decDeg, instant, point) {
   const rotation = Rotation_EQJ_HOR(time, observerAt(point));
   const { lon, lat } = HorizonFromVector(RotateVector(rotation, direction), null);
   return { azimuth: lon, altitude: lat };
+}
+
+// Same annual aberration term as Equator(..., true, true) for distant
+// targets. Add this J2000 velocity in units of c to each catalogue unit ray.
+export function annualAberration(instant) {
+  const { vx, vy, vz } = HelioState(Body.Earth, instant);
+  return [vx / C_AUDAY, vy / C_AUDAY, vz / C_AUDAY];
 }
 
 /** First rise, upper transit and set within a civil day in China (UTC+8). */

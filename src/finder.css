@@ -557,6 +557,25 @@
 #vf-equivalent {
   white-space: pre-line;
 }
+#vf-galaxy {
+  border-top: 1px solid var(--vf-line);
+  padding-top: 7px;
+}
+#vf-angular-size,
+#vf-galaxy label {
+  color: #ade3ff;
+}
+#vf-galaxy label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 4px;
+  cursor: pointer;
+}
+#vf-outline {
+  margin: 0;
+  accent-color: #ade3ff;
+}
 #finder #vf-level {
   color: #bfc7d2;
   font-size: 12px;

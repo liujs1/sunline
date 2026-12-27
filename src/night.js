@@ -1,4 +1,4 @@
-import { equatorial } from './astronomy.js';
+import { annualAberration, equatorial } from './astronomy.js';
 import { apparentAltitude, focalPixels, RAD } from './optics.js';
 import { drawMoon } from './night-moon.js';
 
@@ -60,7 +60,7 @@ function skyBasis(at, { camera, pitch, yaw }) {
   const sin = Math.sin(pitch * RAD);
   // Rotate three orthogonal unit vectors once instead of solving precession,
   // nutation and sidereal time again for every entry in the catalogue.
-  return [
+  const axes = [
     [0, 0],
     [6, 0],
     [0, 90],
@@ -73,6 +73,9 @@ function skyBasis(at, { camera, pitch, yaw }) {
     const up = Math.sin(h);
     return [right, up * cos - forward * sin, forward * cos + up * sin];
   });
+  const [vx, vy, vz] = annualAberration(at);
+  const aberration = axes[0].map((v, i) => v * vx + axes[1][i] * vy + axes[2][i] * vz);
+  return { axes, aberration };
 }
 
 // Undo the same elevation correction used to place the stars, so each
@@ -88,7 +91,7 @@ for (let i = 0; i < liftScale; i++) {
 }
 
 let diffuse;
-function drawGalaxy(ctx, basis, settings, strength) {
+function drawGalaxy(ctx, { axes, aberration }, settings, strength) {
   // The diffuse layer has 5.7 samples per degree. A telephoto lens needs
   // only a small interpolated patch, even on a large canvas.
   const usefulWidth = Math.max(72, Math.ceil(15000 / (settings.focal * settings.crop)));
@@ -96,7 +99,7 @@ function drawGalaxy(ctx, basis, settings, strength) {
   const h = Math.round((w * ctx.canvas.height) / ctx.canvas.width);
   const f = focalPixels(w, settings.focal, settings.crop);
   const [centre, east, pole] = galacticAxes.map(([x, y, z]) =>
-    basis[0].map((v, i) => v * x + basis[1][i] * y + basis[2][i] * z),
+    axes[0].map((v, i) => v * x + axes[1][i] * y + axes[2][i] * z),
   );
   if (!diffuse || diffuse.width !== w || diffuse.height !== h) {
     diffuse = document.createElement('canvas');
@@ -123,14 +126,18 @@ function drawGalaxy(ctx, basis, settings, strength) {
       const norm = 1 / Math.sqrt(1 + x * x + y * y);
       const index = Math.min(liftScale, Math.max(0, Math.round(up * norm * liftScale)));
       const shift = liftTable[index] / norm;
-      const trueY = y + shift * cos;
-      const trueZ = 1 + shift * sin;
-      const gx = centre[0] * x + centre[1] * trueY + centre[2] * trueZ;
-      const gy = east[0] * x + east[1] * trueY + east[2] * trueZ;
-      const gz = (pole[0] * x + pole[1] * trueY + pole[2] * trueZ) /
-        Math.sqrt(x * x + trueY * trueY + trueZ * trueZ);
+      // Undo refraction, then remove the observer's velocity from the unit ray.
+      const ry = y + shift * cos;
+      const rz = 1 + shift * sin;
+      const scale = 1 / Math.sqrt(x * x + ry * ry + rz * rz);
+      const trueX = x * scale - aberration[0];
+      const trueY = ry * scale - aberration[1];
+      const trueZ = rz * scale - aberration[2];
+      const gx = centre[0] * trueX + centre[1] * trueY + centre[2] * trueZ;
+      const gy = east[0] * trueX + east[1] * trueY + east[2] * trueZ;
+      const gz = pole[0] * trueX + pole[1] * trueY + pole[2] * trueZ;
       const lon = Math.atan2(gy, gx);
-      const lat = Math.asin(Math.max(-1, Math.min(1, gz)));
+      const lat = Math.atan2(gz, Math.sqrt(gx * gx + gy * gy));
       const u = width * (0.5 - lon / (2 * Math.PI)) - 0.5;
       const v = Math.max(0, Math.min(height - 1, height * (0.5 - lat / Math.PI) - 0.5));
       const col = (Math.floor(u) + width) % width;
@@ -153,10 +160,10 @@ function drawGalaxy(ctx, basis, settings, strength) {
   ctx.drawImage(diffuse, 0, 0, ctx.canvas.width, ctx.canvas.height);
 }
 
-function drawStars(ctx, basis, settings, strength) {
+function drawStars(ctx, { axes, aberration }, settings, strength) {
   const { width, height } = ctx.canvas;
   const f = focalPixels(width, settings.focal, settings.crop);
-  const [a, b, c] = basis;
+  const [a, b, c] = axes;
   const cos = Math.cos(settings.pitch * RAD);
   const sin = Math.sin(settings.pitch * RAD);
   const minDepth = Math.cos(Math.atan(Math.hypot(width, height) / (2 * f)) + 1.2 * RAD);
@@ -168,16 +175,18 @@ function drawStars(ctx, basis, settings, strength) {
     const x = catalogue[i],
       y = catalogue[i + 1],
       z = catalogue[i + 2];
-    const depth = a[2] * x + b[2] * y + c[2] * z;
+    const depth = a[2] * x + b[2] * y + c[2] * z + aberration[2];
     if (depth < minDepth) continue;
-    const right = a[0] * x + b[0] * y + c[0] * z;
-    const vertical = a[1] * x + b[1] * y + c[1] * z;
-    const altitude = Math.asin(Math.max(-1, Math.min(1, vertical * cos + depth * sin)));
+    const right = a[0] * x + b[0] * y + c[0] * z + aberration[0];
+    const vertical = a[1] * x + b[1] * y + c[1] * z + aberration[1];
+    const up = vertical * cos + depth * sin;
+    const forward = depth * cos - vertical * sin;
+    const horizontal = Math.sqrt(right * right + forward * forward);
+    const altitude = Math.atan2(up, horizontal);
     if (altitude < -1.5 * RAD) continue;
-    // Scale a horizontal unit ray by the change in tan(altitude). This
-    // preserves azimuth and applies the same refraction as the Moon and Sun.
+    // Refraction changes elevation while preserving the horizontal components.
     const apparent = apparentAltitude(altitude / RAD) * RAD;
-    const lift = Math.tan(apparent) * Math.cos(altitude) - Math.sin(altitude);
+    const lift = altitude > 85 * RAD ? 0 : Math.tan(apparent) * horizontal - up;
     const pixels = f / (depth + lift * sin);
     const sx = width / 2 + pixels * right;
     const sy = height / 2 - pixels * (vertical + lift * cos);
@@ -204,7 +213,7 @@ function drawStars(ctx, basis, settings, strength) {
 
 // Approximate optical footprints: major and minor diameter in arcminutes,
 // position angle east of celestial north. The fuzzy profiles are illustrative.
-const footprints = {
+export const footprints = {
   m31: [190, 60, 38],
   m33: [71, 42, 23],
   m81: [27, 14, 157],
@@ -238,65 +247,102 @@ export function projectFootprint(point, pole, id) {
   return {
     dx: (cx - x / z) * point.pixels,
     dy: (cy - y / z) * point.pixels,
+    halfWidth: Math.sqrt(Math.max(0, xx)) * point.pixels,
+    halfHeight: Math.sqrt(Math.max(0, yy)) * point.pixels,
     majorRadius: Math.sqrt((xx + yy + diff) / 2) * point.pixels,
     radius: Math.sqrt(Math.max(0, (xx + yy - diff) / 2)) * point.pixels,
     rotation: Math.atan2(2 * xy, xx - yy) / 2,
   };
 }
 
-function drawObject(ctx, point, settings, basis, strength) {
-  const id = settings.body;
-  const { x, y } = point;
-  const { width } = ctx.canvas;
-  const size = Math.max(0.75, width / 1100);
-  const mark = 11 * size;
+function drawProfile(ctx, shape, strength) {
+  const { dx, dy, rotation, majorRadius, radius } = shape;
+  const c = Math.cos(rotation), s = Math.sin(rotation);
   ctx.save();
-  ctx.translate(x, y);
-  const pole = basis?.[2];
-  const shape = footprints[id] && pole && projectFootprint(point, [pole[0], -pole[1], pole[2]], id);
-  if (shape && shape.radius > 0) {
-    const { dx, dy, rotation, majorRadius, radius } = shape;
-    const c = Math.cos(rotation), s = Math.sin(rotation);
-    ctx.save();
-    ctx.translate(dx, dy);
-    ctx.rotate(rotation);
-    ctx.scale(majorRadius, radius);
-    const light = ctx.createRadialGradient(-(dx * c + dy * s) / majorRadius, (dx * s - dy * c) / radius, 0, 0, 0, 1);
-    light.addColorStop(0, '#fff1cbee');
-    light.addColorStop(0.1, '#ffebcd80');
-    light.addColorStop(0.45, '#cce0ff33');
-    light.addColorStop(1, '#a4ccff00');
-    ctx.fillStyle = light;
-    ctx.globalAlpha = strength;
-    ctx.fillRect(-1, -1, 2, 2);
-    ctx.restore();
-  }
-  ctx.strokeStyle = strength > 0.25 ? '#ade3ff' : '#23587e';
-  ctx.lineWidth = 1.4 * size;
-  for (let i = 0; i < 4; i++) {
-    ctx.beginPath();
-    ctx.arc(0, 0, mark, (i * Math.PI) / 2 + 0.28, ((i + 1) * Math.PI) / 2 - 0.28);
-    ctx.stroke();
-  }
-  ctx.font = '500 ' + 13 * size + 'px system-ui, sans-serif';
-  ctx.textBaseline = 'middle';
-  ctx.fillStyle = ctx.strokeStyle;
-  const left = x > width - 65 * size;
-  ctx.textAlign = left ? 'right' : 'left';
-  ctx.fillText(id === 'milkyway' ? '银心' : id.toUpperCase(), (left ? -1 : 1) * mark * 1.55, 0);
+  ctx.rotate(rotation);
+  ctx.scale(majorRadius, radius);
+  const light = ctx.createRadialGradient(-(dx * c + dy * s) / majorRadius, (dx * s - dy * c) / radius, 0, 0, 0, 1);
+  light.addColorStop(0, '#fff1cbee');
+  light.addColorStop(0.1, '#ffebcd80');
+  light.addColorStop(0.45, '#cce0ff33');
+  light.addColorStop(1, '#a4ccff00');
+  ctx.fillStyle = light;
+  ctx.globalAlpha = strength;
+  ctx.fillRect(-1, -1, 2, 2);
   ctx.restore();
 }
 
+function drawGuide(ctx, id, x, y, shape, strength) {
+  const { width, height } = ctx.canvas;
+  // Keep text readable during quick previews and on narrow screens.
+  // Only the stroke and label use display pixels, never the galaxy axes.
+  const size = width / (ctx.canvas.clientWidth || 1100);
+  const span = shape?.halfWidth ?? 11 * size;
+  const side = x + span + 44 * size > width ? -1 : 1;
+  let labelY = 0;
+  ctx.strokeStyle = strength > 0.25 ? '#ade3ff' : '#23587e';
+  ctx.lineWidth = 1.1 * size;
+  if (shape) {
+    const { majorRadius, radius, rotation } = shape;
+    ctx.beginPath();
+    ctx.setLineDash([4 * size, 3 * size]);
+    ctx.ellipse(0, 0, majorRadius, radius, rotation, 0, 2 * Math.PI);
+    ctx.stroke();
+    // Attach the name to the left or right extremum of the rotated ellipse.
+    labelY = side * (majorRadius ** 2 - radius ** 2) * Math.sin(2 * rotation) / (2 * span);
+  } else {
+    // The Galactic Centre, nebula and cluster have point coordinates only.
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.arc(0, 0, span, (i * Math.PI) / 2 + 0.28, ((i + 1) * Math.PI) / 2 - 0.28);
+      ctx.stroke();
+    }
+  }
+  const labelX = side * (span + 6 * size);
+  const edge = x + labelX + side * 38 * size;
+  if (edge < 0 || edge > width || y + labelY < 8 * size || y + labelY > height - 8 * size) return;
+  ctx.font = '500 ' + 13 * size + 'px system-ui, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = ctx.strokeStyle;
+  ctx.textAlign = side < 0 ? 'right' : 'left';
+  ctx.fillText(id === 'milkyway' ? '银心' : id.toUpperCase(), labelX, labelY);
+}
+
+function drawObject(ctx, point, settings, basis, strength) {
+  const id = settings.body;
+  const pole = basis?.axes[2];
+  const shape = footprints[id] && projectFootprint(point, [pole[0], -pole[1], pole[2]], id);
+  if (footprints[id] && !shape) return;
+  const x = point.x + (shape?.dx ?? 0);
+  const y = point.y + (shape?.dy ?? 0);
+  const { width, height } = ctx.canvas;
+  const roomX = Math.min(x, width - x), roomY = Math.min(y, height - y);
+  if (shape && (roomX < -shape.halfWidth || roomY < -shape.halfHeight)) return;
+  ctx.save();
+  ctx.translate(x, y);
+  if (shape && strength > 0 && shape.radius > 0) drawProfile(ctx, shape, strength);
+  if (!shape || settings.outline !== false) drawGuide(ctx, id, x, y, shape, strength);
+  ctx.restore();
+  if (!shape) return;
+  return {
+    widthRatio: 2 * shape.majorRadius / width,
+    clipped: shape.halfWidth > roomX || shape.halfHeight > roomY,
+  };
+}
+
 export function skyObjects(ctx, sun, settings, moon, target, strength, darkness) {
-  let basis;
-  if (strength > 0 && catalogue) {
-    basis = skyBasis(sun.at, settings);
+  const drawField = strength > 0 && catalogue;
+  const inFront = target?.depth > 0.01;
+  const needsAxes = drawField || (inFront && footprints[settings.body]);
+  const basis = needsAxes ? skyBasis(sun.at, settings) : null;
+  if (drawField) {
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     drawGalaxy(ctx, basis, settings, strength ** 2);
     drawStars(ctx, basis, settings, strength);
     ctx.restore();
   }
-  if (target && target.depth > 0.01) drawObject(ctx, target, settings, basis, strength);
+  const footprint = inFront && drawObject(ctx, target, settings, basis, strength);
   if (moon && moon.depth > 0.01 && lunarMap) drawMoon(ctx, lunarMap, moon, sun, settings, darkness);
+  return footprint;
 }

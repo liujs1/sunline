@@ -2,7 +2,7 @@ import { position } from './astronomy.js';
 import { skyObjects } from './night.js';
 import { focalPixels, projectDirection, projectSun, RAD } from './optics.js';
 
-export { loadSky } from './night.js';
+export { footprints, loadSky } from './night.js';
 
 const clamp = (value) => Math.min(1, Math.max(0, value));
 const twilight = (value) => value * value * (3 - 2 * value);
@@ -154,7 +154,8 @@ export function composite(ctx, landscape, sun, settings) {
       target = projectDirection(position(body, sun.at, camera), settings, w, h);
       result = visibility(landscape, target);
     }
-    skyObjects(ctx, sun, settings, moon, target, stars, darkness);
+    const footprint = skyObjects(ctx, sun, settings, moon, target, stars, darkness);
+    if (footprint) result.footprint = footprint;
   }
 
   // The same depth-tested silhouette occludes the daytime and nighttime sky.
