@@ -1,0 +1,78 @@
+摄影机位参考图
+
+照片均来自 Wikimedia Commons，按各自作者指定的许可提供。项目使用 Commons 生成的 1280 像素宽 JPEG 缩略图，保留原始构图与纵横比。界面中的中文标题为本项目拟定。
+
+摄影位置优先采用原作 EXIF 的 GPS 经纬度，其次采用作品页的摄影位置或拍摄点说明。相机与目标为 WGS84 坐标。指向取摄影位置到所选地标中心的方位，地标在画面中可以偏离中心。焦距取自原作 EXIF 的 35 mm 等效焦距，未给出有效值时留空。镜头裁切、机位高度和定位误差会影响构图。
+
+地标中心和乍浦路桥的定位来自 © OpenStreetMap 贡献者，按 ODbL 1.0 提供。
+https://www.openstreetmap.org/copyright
+
+ciyunsi-sunset.jpg  ·  慈云寺望央视悬日
+CCTV Guanghualu Building with sunset through (20220920175511).jpg
+N509FZ  ·  2022-09-20  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:CCTV_Guanghualu_Building_with_sunset_through_(20220920175511).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+作者注明从慈云寺拍摄，取作品页标注的摄影位置，瞄准央视总部的楼体中心。
+
+bund-lights.jpg  ·  外滩夜望东方明珠
+Lujiazui night view 2023-10-31.jpg
+JamesYoung8167  ·  2023-10-31  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Lujiazui_night_view_2023-10-31.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+原图 EXIF 定位在外滩滨江步道，目标为画面左侧的东方明珠。
+
+tianjin-eye.jpg  ·  海河上的天津之眼
+天津之眼上合1.jpg
+Tyngrwey  ·  2025-08-31  ·  CC BY 4.0
+https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E4%B9%8B%E7%9C%BC%E4%B8%8A%E5%90%881.jpg
+https://creativecommons.org/licenses/by/4.0/
+原图 EXIF 定位在天津之眼东南方，取永乐桥上摩天轮中心为目标。
+
+palace-cbd.jpg  ·  故宫城楼与中国尊
+Forbidden City and Beijing CBD (44648939445).jpg
+Ludger Heide  ·  2018-10-01  ·  CC BY-SA 2.0
+https://commons.wikimedia.org/wiki/File:Forbidden_City_and_Beijing_CBD_(44648939445).jpg
+https://creativecommons.org/licenses/by-sa/2.0/
+原图 EXIF 定位在故宫北侧护城河畔，瞄准城楼左侧远处的中国尊。
+
+zhapu-bridge.jpg  ·  乍浦路桥望陆家嘴
+View of Lujiazui from Zhapu Road Bridge.jpg
+Windmemories  ·  2016-05-17  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:View_of_Lujiazui_from_Zhapu_Road_Bridge.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+作者注明从乍浦路桥越过外白渡桥拍摄。按桥中心定位，沿桥可能相差数十米。
+
+jin-tower.jpg  ·  海河岸边望津塔
+Tianjin IMG 4563 Tianjin WFC Jin Tower - Tianjin Maoye Mansion.jpg
+Bjoertvedt  ·  2017-07-11  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Tianjin_IMG_4563_Tianjin_WFC_Jin_Tower_-_Tianjin_Maoye_Mansion.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+原图 EXIF 定位在海河岸边，目标为左侧圆角的天津环球金融中心。
+
+beihai-winter.jpg  ·  北海冬日白塔
+Beihai Park White Pagoda-20131229-RM-115733.jpg
+Reinhold Möller (Ermell)  ·  2013-12-29  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Beihai_Park_White_Pagoda-20131229-RM-115733.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+原图 EXIF 定位在琼华岛西南侧湖岸，白塔居中。
+
+nanpu-dusk.jpg  ·  南浦大桥下的暮色
+Huangpu river at night 20251222.jpg
+Thehistorianisaac  ·  2025-12-22  ·  CC BY 4.0
+https://commons.wikimedia.org/wiki/File:Huangpu_river_at_night_20251222.jpg
+https://creativecommons.org/licenses/by/4.0/
+原图 EXIF 与作者注明的南浦大桥下相符，瞄准画面中部的上海中心大厦。
+
+tianta-winter.jpg  ·  水上公园望天塔
+从水上公园看天津广播电视塔冬.jpg
+KangTyngrwey  ·  2023-01-23  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:%E4%BB%8E%E6%B0%B4%E4%B8%8A%E5%85%AC%E5%9B%AD%E7%9C%8B%E5%A4%A9%E6%B4%A5%E5%B9%BF%E6%92%AD%E7%94%B5%E8%A7%86%E5%A1%94%E5%86%AC.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+原图 EXIF 定位在水上公园，隔湖向东看天津广播电视塔。
+
+cctv-tower-cbd.jpg  ·  中央电视塔远眺中国尊
+Skyline of Beijing CBD with B-5906 approaching (20211016171955).jpg
+N509FZ  ·  2021-10-16  ·  CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_with_B-5906_approaching_(20211016171955).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+作品页的摄影位置落在中央电视塔，系塔上高机位。拍摄楼层未注明。

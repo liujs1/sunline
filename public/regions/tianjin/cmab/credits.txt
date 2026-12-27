@@ -1,0 +1,30 @@
+天津 CMAB 补充建筑 · WGS84 · 地图边界 [[38.9, 116.79], [39.34, 117.49]]
+CMAB，张晔成等（2025）。https://doi.org/10.6084/m9.figshare.27992417
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/datasets/DannHiroaki/China-Building-Footprints-CMAB-Mirror
+对照 © OpenStreetMap contributors，ODbL 1.0 https://www.openstreetmap.org/copyright
+文件组 17/17，源记录 284142，图幅内有效高度轮廓 158609。
+简化空面 4072，图内噪点或狭长面 3097，已有建筑覆盖 27820，同源重复 1。
+图内清洗后 155512 个轮廓中，已有结构重叠剔除 17.89%，增量保留 82.11%。
+匹配锚点 19253，局部平移 136253，匹配中心距离中位数由 5.18 米降至 2.46 米。
+保留轮廓 127691，量化并拆分内院后 131254 个体块，220 个瓦片。
+保留原字段 Height 的米值，属于模型估高。来源编号 6。按原投影反算 WGS84，简化并去重。
+水域复核采用 Geofabrik 2026-12-25T21:21:35Z 的 OSM 水面，保留岛屿和内环。剔除水面覆盖至少 65% 的 175 个体块，最终 131079 个，共 220 个瓦片。
+
+processed_3264_20240206_all.shp
+processed_3662_20230625_all.shp
+processed_3248_20230604_all.shp
+processed_3137_20230604_all.shp
+processed_3136_20230330_all.shp
+processed_3273_20221113_all.shp
+processed_3030_20221031_all.shp
+processed_3280_20221005_all.shp
+processed_3014_20220919_all.shp
+processed_3103_20220908_all.shp
+processed_tianjin20220602_all.shp
+processed_3663_20211221_all.shp
+processed_3170_20211221_all.shp
+processed_3029_20210110_all.shp
+processed_3028_20210110_all.shp
+processed_3020_20201109_all.shp
+processed_3041_20201108_all.shp

@@ -1,0 +1,161 @@
+#terrain-plane {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  touch-action: none;
+}
+#terrain-plane[hidden] {
+  display: none;
+}
+#terrain-controls {
+  color: var(--ink);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.tp-anchor {
+  position: relative;
+  width: max-content;
+}
+#tp-panel,
+#tp-expand {
+  pointer-events: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+#tp-panel {
+  padding: 10px 12px 12px;
+  width: 216px;
+}
+#tp-expand {
+  display: none;
+  height: 36px;
+  padding: 0 11px;
+  font-weight: 600;
+}
+#terrain-controls button {
+  gap: 5px;
+  white-space: nowrap;
+}
+#terrain-controls button svg {
+  width: 15px;
+  height: 15px;
+}
+#terrain-controls .tp-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  margin: 0 -2px 8px;
+}
+#terrain-controls .tp-actions button {
+  height: 31px;
+  border-radius: 7px;
+  font-weight: 550;
+  background: #f2f4f6;
+}
+#terrain-controls #tp-mode {
+  background: #eaf2ff;
+  color: #225da9;
+}
+#terrain-controls #tp-mode:hover,
+#terrain-controls #tp-expand[aria-expanded='true'] {
+  color: #154988;
+  background: #dfecff;
+}
+#terrain-controls .tp-range {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 32px;
+  gap: 6px;
+  align-items: center;
+  min-height: 26px;
+}
+#terrain-controls .tp-range input {
+  min-width: 0;
+  width: 100%;
+  height: 25px;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  accent-color: #3978ce;
+}
+#terrain-controls .tp-range output {
+  text-align: right;
+}
+#terrain-controls .tp-colors {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+  font-weight: 550;
+}
+#terrain-controls .tp-colors input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: #3978ce;
+}
+#terrain-controls .tp-colors span {
+  margin-left: auto;
+  font-size: 11px;
+  color: #647082;
+}
+#terrain-controls .tp-colors:has(input:not(:checked)) span {
+  visibility: hidden;
+}
+#tp-legend {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin-top: 8px;
+}
+#tp-legend span {
+  color: #515d70;
+  text-align: center;
+  font-size: 11px;
+}
+#tp-legend span::before {
+  content: '';
+  display: block;
+  height: 7px;
+  background: var(--band);
+  margin-bottom: 3px;
+}
+#tp-legend span:first-child::before {
+  border-radius: 4px 0 0 4px;
+}
+#tp-legend span:last-child::before {
+  border-radius: 0 4px 4px 0;
+}
+@media (max-width: 760px) {
+  #tp-expand {
+    display: inline-flex;
+  }
+  #tp-expand[aria-expanded='false'] + #tp-panel {
+    display: none;
+  }
+  #tp-panel {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 7px);
+    left: var(--tp-left, 0);
+    max-height: min(280px, var(--tp-space, 55dvh));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-size: 13px;
+  }
+  #terrain-controls .tp-range {
+    min-height: 32px;
+  }
+  #terrain-controls .tp-actions button {
+    height: 35px;
+  }
+  #terrain-controls .tp-colors {
+    min-height: 32px;
+  }
+}

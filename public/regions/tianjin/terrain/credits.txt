@@ -1,0 +1,9 @@
+天津地形晕渲与高程网格
+Mapzen Terrain Tiles. https://registry.opendata.aws/terrain-tiles/
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+公园与林地轮廓 © OpenStreetMap contributors, ODbL 1.0.
+解码并拼接 Terrarium 瓦片，制作地形晕渲图，利用城区低分位数过滤地表建筑干扰。
+下列瓦片起点包含，终点不含，顺序为缩放级别、左、右、上、下。
+tianjin.webp  [11, 1688, 1694, 779, 785]
+urban.webp  [12, 3379, 3384, 1561, 1566]

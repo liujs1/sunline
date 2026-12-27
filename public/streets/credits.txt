@@ -1,0 +1,9 @@
+北京道路、桥梁及轨道中心线 · WGS84
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/china/beijing/
+道路宽度优先采用 OSM width，缺失时由车道数或道路等级估计。中心线经简化。
+ground  158710 段按地面计。
+height  0 段采用 OSM 标注的高度近似桥面高。
+layer  16633 段按 OSM 相对层序估计。
+estimate  1402 段缺少层序，按一层估计。
+高度为桥面相对当地地面的估算值。首层人行桥 5.5 米、轨道 7 米、其他 6 米，每增加一层加 6 米，最多按六层计。桥梁实际标高、坡度和净空需另行核对。

@@ -1,0 +1,643 @@
+.angle svg {
+  display: block;
+  pointer-events: none;
+}
+.angle text {
+  paint-order: stroke;
+  stroke: #fffc;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  font:
+    600 12px 'Avenir Next',
+    Arial,
+    sans-serif;
+  fill: #494e57;
+}
+.angle .angle-text {
+  fill: #e9690e;
+  font-size: 14px;
+  font-weight: 650;
+}
+.map-marker {
+  display: grid;
+  place-items: center;
+  outline: none;
+  user-select: none;
+}
+.map-marker .mark,
+.mark-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.map-marker .mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: white;
+  border: 3px solid white;
+  background: var(--blue);
+  box-shadow:
+    0 2px 8px #213e7654,
+    0 0 0 6px #4887ee26;
+  cursor: grab;
+}
+.map-marker .mark:active {
+  cursor: grabbing;
+}
+.camera.compact .mark-label {
+  display: none;
+}
+.camera.compact .mark {
+  width: 25px;
+  height: 25px;
+  border-width: 2px;
+}
+.camera.compact svg {
+  width: 14px;
+  height: 14px;
+}
+.coordinates.outside {
+  outline: 2px solid #f7a550;
+}
+.coordinates.outside::before {
+  content: '机位超出底图范围，请缩短距离';
+  position: absolute;
+  bottom: calc(100% + 6px);
+  font-size: 12px;
+  background: #fff5e7;
+  color: #9c4a11;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.mark svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.1;
+}
+.mark-label {
+  top: calc(100% + 12px);
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 7px #19273826;
+  white-space: nowrap;
+  background: white;
+  color: #2869ce;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.05px;
+  pointer-events: none;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.building .mark {
+  top: 40%;
+  background: #25313d;
+  box-shadow: 0 2px 5px #18253242;
+  width: 40px;
+  height: 40px;
+}
+.building .mark::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 5px);
+  width: 12px;
+  height: 12px;
+  border-radius: 1px;
+  background: #25313d;
+  border-right: 3px solid white;
+  border-bottom: 3px solid white;
+  transform: translateX(-50%) rotate(45deg);
+  box-shadow: 3px 3px 4px #1f28342b;
+}
+.building svg {
+  position: relative;
+  z-index: 1;
+}
+.building .mark-label {
+  top: calc(100% + 11px);
+  font-size: 14px;
+  color: #222e39;
+}
+.sun .mark {
+  background: #ffbc2836;
+  width: 66px;
+  height: 66px;
+  border: 0;
+  box-shadow:
+    0 0 0 9px #ffb7271a,
+    0 0 30px 14px #ffd26750;
+  pointer-events: none;
+}
+.sun .mark svg {
+  width: 54px;
+  height: 54px;
+  filter: drop-shadow(0 0 2px #fff);
+}
+.sun .mark-label {
+  top: calc(100% + 22px);
+  color: #ec710d;
+}
+dialog {
+  width: min(450px, calc(100vw - 32px));
+  max-height: min(86dvh, 720px);
+  color: var(--ink);
+  border: 0;
+  box-shadow: 0 12px 55px #1a273240;
+  border-radius: 18px;
+  padding: 0;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #16222d4d;
+  backdrop-filter: blur(2px);
+}
+dialog header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 21px 16px 24px;
+  position: sticky;
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+dialog header button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #f4f5f7;
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 19px;
+  font-weight: 650;
+}
+h3 {
+  font-size: 15px;
+  margin: 21px 0 6px;
+}
+.instructions,
+.saved-list {
+  padding: 0 24px 24px;
+}
+dialog p {
+  color: #5d6772;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.saved-list p {
+  padding: 23px 0 4px;
+}
+.saved-list > div {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.saved-list > div > button:first-child {
+  flex-direction: column;
+  align-items: start;
+  padding: 16px 0;
+  gap: 5px;
+  flex: 1;
+  text-align: left;
+}
+.saved-list small {
+  color: var(--gray);
+  font-size: 13px;
+}
+.saved-list button + button {
+  min-width: 32px;
+  height: 36px;
+  color: #85909b;
+}
+.saved-list .confirm {
+  color: #c7512f;
+  font-size: 13px;
+}
+.copy-fallback {
+  margin: 20px;
+  width: calc(100% - 40px);
+  padding: 12px;
+}
+@media (min-width: 761px) and (max-height: 790px) {
+  :root {
+    --mast: 60px;
+    --gap: 18px;
+    --panel: 326px;
+  }
+  .sun-card {
+    height: 118px;
+    padding: 16px 22px 0;
+    background-position: 50% 58%;
+  }
+  .sun-time {
+    font-size: 41px;
+  }
+  .fields {
+    padding: 18px 21px;
+  }
+  .control {
+    height: 40px;
+    margin-top: 6px;
+  }
+  .field + .field {
+    margin-top: 15px;
+  }
+  .guides {
+    margin: 17px 0 14px;
+    padding: 14px 0;
+    gap: 12px;
+  }
+  #save {
+    margin-top: 16px;
+    height: 42px;
+  }
+}
+@media (min-width: 761px) and (max-height: 690px) {
+  :root {
+    --mast: 54px;
+    --gap: 14px;
+  }
+  .sun-card {
+    height: 93px;
+    padding: 10px 20px 0;
+    background-position: 50% 57%;
+  }
+  .sun-time {
+    font-size: 36px;
+  }
+  .fields {
+    padding: 13px 19px;
+  }
+  .field + .field {
+    margin-top: 10px;
+  }
+  .guides {
+    margin: 12px 0;
+    padding: 11px 0;
+    gap: 8px;
+  }
+  #save {
+    margin-top: 11px;
+    height: 40px;
+  }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  :root {
+    --panel: 304px;
+    --gap: 16px;
+  }
+  .fields {
+    padding-inline: 18px;
+  }
+  .coordinates b,
+  .coordinates .divider {
+    display: none;
+  }
+  .map-tools {
+    right: 15px;
+    bottom: 86px;
+  }
+  .coordinates {
+    bottom: 22px;
+  }
+  #pick-tip,
+  #toast {
+    top: 84px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --mast: 54px;
+    --gap: 12px;
+  }
+  .mast {
+    padding: 0 16px;
+    gap: 12px;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 7px;
+    letter-spacing: 0.3px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  .region {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .region svg {
+    width: 14px;
+  }
+  nav {
+    gap: 6px;
+  }
+  nav button {
+    gap: 4px;
+    font-size: 13px;
+  }
+  nav .divider,
+  #help span {
+    display: none;
+  }
+  .modes {
+    padding: 3px;
+    border-radius: 10px;
+    gap: 0;
+  }
+  .modes button {
+    font-size: 12px;
+    width: 57px;
+    height: 30px;
+    gap: 4px;
+  }
+  .modes svg {
+    width: 15px;
+    height: 15px;
+  }
+  .map-tools {
+    bottom: auto;
+    top: 62px;
+    gap: 9px;
+  }
+  .map-tools button {
+    width: 35px;
+    height: 35px;
+  }
+  .map-tools button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .map-tools > * {
+    border-radius: 10px;
+  }
+  .compass {
+    display: none;
+  }
+  .coordinates {
+    top: 13px;
+    bottom: auto;
+    left: 12px;
+    transform: none;
+    height: 34px;
+    padding: 0 6px 0 10px;
+    gap: 4px;
+    border-radius: 10px;
+  }
+  .coordinates b,
+  .coordinates .divider {
+    display: none;
+  }
+  #coords {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .coordinates > svg,
+  #copy svg {
+    width: 14px;
+    height: 14px;
+  }
+  #copy {
+    width: 23px;
+    height: 26px;
+  }
+  #planner {
+    position: absolute;
+    top: auto;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    border-radius: 19px 19px 0 0;
+    max-height: 52%;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+  .sun-card {
+    height: 70px;
+    padding: 0 18px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background-size: cover;
+    background-position: 50% 63%;
+  }
+  .sun-time {
+    font-size: 30px;
+    letter-spacing: -0.7px;
+    margin: 0;
+  }
+  .sun-title {
+    font-size: 13px;
+    gap: 4px;
+  }
+  #collapse {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #fffd;
+    position: absolute;
+    right: 14px;
+    top: 20px;
+    color: #78563c;
+  }
+  #collapse svg {
+    width: 20px;
+    height: 20px;
+  }
+  .collapsed #collapse svg {
+    transform: rotate(180deg);
+  }
+  .collapsed .fields {
+    display: none;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px 17px;
+    padding: 15px 18px max(16px, env(safe-area-inset-bottom));
+  }
+  .field {
+    grid-column: 1/-1;
+    margin: 0 !important;
+  }
+  .field .control {
+    height: 38px;
+    margin-top: 5px;
+  }
+  .caption {
+    font-size: 13px;
+    min-height: 18px;
+  }
+  .caption button {
+    font-size: 12px;
+  }
+  .guides {
+    padding: 9px 0;
+    margin: 0;
+    gap: 8px;
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1fr;
+  }
+  .guide {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .guide strong {
+    font-size: 13px;
+  }
+  .guide svg {
+    width: 17px;
+  }
+  .guide input {
+    margin-left: 0;
+    width: 28px;
+    height: 18px;
+  }
+  .guide input::before {
+    width: 12px;
+    height: 12px;
+  }
+  .guide input:checked::before {
+    transform: translateX(10px);
+  }
+  .distance {
+    grid-column: 1/2;
+  }
+  #distance {
+    margin: 5px 0 0;
+  }
+  .ends {
+    font-size: 11px;
+  }
+  #save {
+    margin: 0;
+    align-self: center;
+    height: 42px;
+    font-size: 14px;
+  }
+  #km {
+    font-size: 15px;
+    max-width: 55px;
+  }
+  #places {
+    max-height: 165px;
+  }
+  #toast,
+  #pick-tip {
+    left: 50%;
+    top: 60px;
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  #credit {
+    top: unset;
+    bottom: var(--sheet-height);
+    font-size: 8px;
+    line-height: 12px;
+  }
+  .coordinates.outside::before {
+    bottom: auto;
+    top: calc(100% + 6px);
+    left: 0;
+  }
+  .leaflet-container .leaflet-control-scale {
+    margin: 0 0 calc(var(--sheet-height) + 8px) 12px;
+  }
+  .map-marker .mark {
+    height: 33px;
+    width: 33px;
+    border-width: 2px;
+  }
+  .mark svg {
+    width: 17px;
+    height: 17px;
+  }
+  .mark-label,
+  .building .mark-label {
+    font-size: 11px;
+    line-height: 15px;
+    padding: 4px 7px;
+    top: calc(100% + 6px);
+    border-radius: 6px;
+  }
+  .sun .mark {
+    height: 42px;
+    width: 42px;
+  }
+  .sun .mark svg {
+    height: 38px;
+    width: 38px;
+  }
+  .sun .mark-label {
+    top: calc(100% + 10px);
+  }
+  .angle .angle-text {
+    font-size: 11px;
+  }
+  .angle .north-text {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) and (max-height: 760px) {
+  .sun-card {
+    height: 57px;
+  }
+  #collapse {
+    top: 14px;
+  }
+  .fields {
+    row-gap: 10px;
+    padding-block: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 385px) {
+  .guides .guide svg {
+    display: none;
+  }
+  .fields {
+    padding-inline: 13px;
+    column-gap: 10px;
+  }
+  .guide {
+    padding-right: 4px;
+  }
+  .coordinates > svg {
+    display: none;
+  }
+  .mast {
+    gap: 8px;
+    padding-inline: 12px;
+  }
+  nav {
+    gap: 3px;
+  }
+  #coords {
+    font-size: 10px;
+  }
+}

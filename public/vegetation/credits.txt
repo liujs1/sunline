@@ -1,0 +1,19 @@
+北京树木 · WGS84 · 范围 [[39.35, 115.35], [41.1, 117.6]]
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+Geofabrik 2026-12-25T21:21:35Z https://download.geofabrik.de/asia/china/beijing/
+tree  单株坐标 4419 株。tree_row  按 1025 条树列估算 14523 株，默认间距 8 米。
+以上树木中有高度标注 162 株，冠幅标注 2 株。
+wood  在 7359 片 OSM 林地内估算 96054009 个树冠代表点。间距约 11 米，按坐标稳定扰动。
+林地只取 natural=wood、landuse=forest、landcover=trees，保留内环并避开已标注的楼体、道路、水面和草地。
+树列和林地的树位及无标注的尺寸供遮挡预览。林地采样数不代表实际株数。
+神武门桥两排树另由宫墙模型绘制。
+另排除渲染外轮廓，来源见 buildings、structures、inferred-buildings、cmab 下的 credits.txt。
+worldcover  ESA WorldCover 2021 v200 全球 10 米树木覆盖分类补充 56342637 个估算点。
+只取类别 10 且有相邻树木像元，优先保留 OSM 林地和树木。树位、高度和冠幅为估算值。
+ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/  https://esa-worldcover.org
+canopy  树高优先采用 OSM 标注，其次采用 ETH 树冠遥感估高。其余树高和未标注的冠幅按树型估算。
+ETH Global Canopy Height 2020 v1，10 米产品的 2 倍概览。取 3–35 米的有效像元，面积加权至 0.00025° 网格。
+Lang, N., Jetz, W., Schindler, K. & Wegner, J. D. (2023). A high-resolution canopy height model of the Earth.
+Nature Ecology & Evolution. https://doi.org/10.1038/s41559-023-02206-6
+数据 https://doi.org/10.3929/ethz-b-000609802  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

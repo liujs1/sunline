@@ -1,0 +1,438 @@
+.track-switches {
+  position: absolute;
+  right: var(--gap);
+  top: calc(var(--gap) + 54px);
+  width: 198px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  padding: 12px;
+  border-radius: 12px;
+}
+.track-switches .guide {
+  flex: 1;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.track-switches .guide svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+  color: var(--guide);
+}
+.track-switches .guide:first-child {
+  --guide: #ef7a22;
+}
+.track-switches .guide:last-child {
+  --guide: #5d77d3;
+}
+.track-switches .guide input {
+  margin-left: auto;
+}
+@media (min-width: 761px) {
+  .modes button {
+    width: 70px;
+  }
+  .modes #city3d {
+    width: 62px;
+  }
+  .track-switches {
+    width: 216px;
+    flex-direction: column;
+    padding: 11px 16px;
+    gap: 9px;
+  }
+  .track-switches .guide {
+    gap: 9px;
+  }
+}
+#plan-origin {
+  display: flex;
+  grid-column: 1/-1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #126a5e;
+  background: #ecf7f4;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 12px;
+}
+#plan-origin button {
+  padding: 0 1px;
+  flex: none;
+  color: inherit;
+}
+#plan-origin span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#plan-origin svg {
+  width: 15px;
+  height: 15px;
+}
+.sky-disc,
+.sky-disc svg {
+  overflow: visible;
+  pointer-events: none !important;
+}
+.sky-disc text {
+  font:
+    600 11px/1 'Helvetica Neue',
+    Arial,
+    sans-serif;
+  stroke: white;
+  stroke-width: 3;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.place-pin svg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  stroke: #fff;
+  fill: #078573;
+  filter: drop-shadow(0 2px 4px #20333150);
+}
+.location-pop {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+  font-size: 14px;
+  width: 230px;
+}
+.location-pop b,
+.location-pop small {
+  display: block;
+  line-height: 1.6;
+}
+.location-pop small {
+  color: #637183;
+  font-size: 12px;
+  margin: 2px 0 10px;
+}
+.location-pop button {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 9px;
+  background: #f2f6fa;
+  color: #365576;
+  margin: 0 5px 0 0;
+  border-radius: 7px;
+}
+.location-pop button:last-child {
+  margin-right: 0;
+}
+.location-pop button:hover {
+  color: #e7691d;
+  background: #fff3e9;
+}
+#map .leaflet-popup-content-wrapper {
+  border-radius: 13px;
+}
+#map .leaflet-popup-content {
+  margin: 16px;
+}
+#map .leaflet-popup-close-button {
+  right: 4px;
+  top: 4px;
+}
+#map .leaflet-pane .photo-extension {
+  pointer-events: none;
+}
+.mast nav {
+  gap: 18px;
+}
+@media (max-width: 1170px) {
+  .mast nav {
+    gap: 12px;
+  }
+  .mast nav #search-location span,
+  .mast #help span {
+    display: none;
+  }
+  .mast nav .divider {
+    display: none;
+  }
+}
+@media (min-width: 761px) and (max-width: 1020px) {
+  .mast nav {
+    gap: 5px;
+  }
+  .mast #photos span {
+    display: none;
+  }
+  .mast .city-select {
+    margin-left: -12px;
+  }
+  .mast .celestial-nav {
+    left: 54%;
+    gap: 10px;
+  }
+  .coordinates {
+    max-width: 290px;
+  }
+  .modes button {
+    width: 58px;
+  }
+  .modes #city3d {
+    width: 51px;
+  }
+  .track-switches {
+    width: 181px;
+  }
+}
+@media (max-width: 760px) {
+  .mast nav {
+    gap: 4px;
+  }
+  .mast nav #photos span,
+  .mast nav #saved span {
+    display: none;
+  }
+  .mast nav button {
+    width: 32px;
+    min-width: 28px;
+  }
+  #saved {
+    position: relative;
+  }
+  #count {
+    position: absolute;
+    top: 0;
+    right: -5px;
+    font-size: 10px;
+    padding: 0;
+    min-width: 15px;
+  }
+  .track-switches {
+    top: calc(var(--gap) + 44px);
+    width: auto;
+    padding: 4px 8px;
+    gap: 12px;
+  }
+  .track-switches .guide {
+    font-size: 11px;
+    gap: 4px;
+  }
+  .track-switches .guide span {
+    display: none;
+  }
+  .track-switches .guide svg {
+    display: block;
+    width: 16px;
+  }
+  .track-switches .guide input {
+    width: 28px;
+  }
+  .map-tools {
+    top: 100px;
+  }
+  .modes #city3d {
+    width: 46px;
+  }
+  .modes button {
+    width: 48px;
+    font-size: 11px;
+    gap: 3px;
+  }
+  .modes button svg {
+    width: 14px;
+  }
+  .coordinates {
+    max-width: calc(100% - 185px);
+  }
+  .coordinates #coords {
+    width: auto;
+    font-size: 10px;
+  }
+  #find-align {
+    position: absolute;
+    left: 0;
+    top: 43px;
+    background: white;
+    padding: 0 10px;
+    box-shadow: var(--shadow);
+    border-radius: 9px;
+    height: 32px;
+  }
+  #find-align svg {
+    display: block;
+  }
+  .coordinates .divider {
+    display: none;
+  }
+  #plan-origin {
+    margin-bottom: 0;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 385px) {
+  .mast nav {
+    gap: 1px;
+  }
+  .mast nav button {
+    width: 27px;
+    min-width: 26px;
+  }
+  .mast .brand {
+    font-size: 16px;
+  }
+  .mast .brand img {
+    width: 24px;
+  }
+  .mast .divider {
+    display: none;
+  }
+  .coordinates #coords {
+    font-size: 9px;
+  }
+  .modes button,
+  .modes #city3d {
+    width: 42px;
+  }
+  .coordinates {
+    max-width: calc(100% - 161px);
+  }
+  #city3d svg {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  .mast .region {
+    font-size: 11px;
+  }
+  .mast {
+    gap: 6px;
+    padding-inline: 7px;
+  }
+  .modes button svg {
+    display: none;
+  }
+  .modes button,
+  .modes #city3d {
+    width: 35px;
+  }
+  .coordinates {
+    max-width: calc(100% - 145px);
+  }
+}
+#city-name {
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .mast {
+    gap: 8px;
+    padding-inline: 11px;
+  }
+  .mast nav {
+    margin-left: auto;
+    gap: 0;
+  }
+  .mast .region {
+    gap: 2px;
+    font-size: 12px;
+  }
+  .mast .brand {
+    font-size: 17px;
+    gap: 5px;
+  }
+  .mast .brand img {
+    width: 27px;
+    height: 27px;
+  }
+  .mast nav button {
+    width: 30px;
+    min-width: 28px;
+  }
+  .mast > .divider {
+    display: none;
+  }
+  .coordinates {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 350px) {
+  .mast {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+  .mast .brand {
+    font-size: 15px;
+  }
+  .mast .brand img {
+    width: 23px;
+    height: 23px;
+  }
+  .mast nav button {
+    width: 26px;
+    min-width: 26px;
+  }
+  .mast nav button svg {
+    width: 16px;
+  }
+  .mast .region > svg:first-child {
+    display: none;
+  }
+  .modes {
+    right: 8px;
+  }
+  .coordinates {
+    left: 8px;
+  }
+  .coordinates #coords {
+    font-size: 8.5px;
+  }
+}
+#plan-origin #restore-origin {
+  white-space: nowrap;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+}
+#plan-origin button:hover {
+  color: #084238;
+}
+@media (max-width: 760px) {
+  .camera.label-above .mark-label {
+    bottom: auto;
+    top: calc(100% + 6px);
+  }
+}
+@media (min-width: 761px) and (max-width: 870px) {
+  .mast nav #saved span {
+    display: none;
+  }
+  .mast .celestial-nav {
+    left: 53%;
+    gap: 6px;
+  }
+  .mast > nav {
+    gap: 1px;
+  }
+  .mast nav button {
+    min-width: 26px;
+  }
+  .mast .brand {
+    font-size: 17px;
+  }
+  .mast .region {
+    font-size: 12px;
+  }
+  .mast .brand img {
+    width: 28px;
+  }
+  .mast .city-select {
+    margin-left: 0;
+  }
+  .modes {
+    top: 62px;
+  }
+  .track-switches {
+    top: 111px;
+  }
+}

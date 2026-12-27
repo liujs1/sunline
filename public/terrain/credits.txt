@@ -1,0 +1,19 @@
+北京地形晕渲图 / Beijing shaded relief
+
+高程数据：Mapzen Terrain Tiles（AWS Open Data），地形源为美国地质调查局
+（USGS）发布的 SRTM 和 GMTED2010 公共领域数据。
+Global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey.
+
+数据集：https://registry.opendata.aws/terrain-tiles/
+来源与许可：https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+处理：解码并拼接 Terrarium 瓦片，在 Web Mercator 投影下用多尺度坡度、
+西北光照、分层设色和柔化等高线绘制地形，城区细节层在边缘渐隐。
+本图展示相对地势，不代表实时楼高或地物遮挡。
+
+Processing: decoded and mosaicked Terrarium heights, then applied multiscale
+northwest hillshading, elevation tinting and softened contours in EPSG:3857.
+The local detail layer is feathered at the edges. This is a derived map.
+
+beijing.webp  z11  x=1680–1693  y=766–781
+urban.webp    z12  x=3368–3375  y=1549–1554

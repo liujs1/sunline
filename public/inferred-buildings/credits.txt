@@ -1,0 +1,4 @@
+北京城区 · 747 个推断建筑体块。轮廓和离地高度均为估算，连片楼宇可能合并。
+Wanben Wu (2023), CNBH-10 m, 2020. https://doi.org/10.5281/zenodo.7923866
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 提取局部高值区并按连通域取楼高中位数。
+建筑、道路及绿地水系掩膜 © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright

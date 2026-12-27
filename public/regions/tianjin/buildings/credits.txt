@@ -1,0 +1,19 @@
+天津建筑轮廓与楼高
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/china/tianjin/
+建筑按主体外轮廓简化。坐标为 WGS84，高度单位为米，地形高程另计。
+height  578 栋使用 OpenStreetMap 标注的高度。
+reference  0 栋使用下列公开资料。
+levels  838 栋由 OpenStreetMap 地上楼层数推算，办公及商业每层 3.8 米，其他每层 3.1 米。
+estimate  21414 栋根据用途和占地面积估算。
+cnbh  22535 栋取轮廓内有效像元的高度中位数，属于模型估计。
+Wanben Wu (2023). CNBH-10 m, 2020. https://doi.org/10.5281/zenodo.7923866
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 截取天津城区并按建筑聚合。
+
+天津站  37.2 m  https://www.openstreetmap.org/relation/23098184  OSM levels
+津湾广场9号  300.0 m  https://www.openstreetmap.org/way/1228222066  OSM height
+渤海银行总部大厦  270.0 m  https://www.openstreetmap.org/way/1230036770  OSM height
+天津环球金融中心  337.0 m  https://www.openstreetmap.org/way/188391509  OSM height
+天津世纪都会  258.0 m  https://www.openstreetmap.org/way/365609918  OSM height
+天津大剧院  14.9 m  https://www.openstreetmap.org/way/461373558  CNBH-10 m (2020)
+天津广播电视塔  415.0 m  https://www.openstreetmap.org/way/868658339  OSM height

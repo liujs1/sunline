@@ -1,0 +1,6 @@
+天津中心城区及周边 · WGS84
+西南角、东北角（纬度，经度）  [[38.9, 116.79], [39.34, 117.49]]
+道路、水域、绿地、地标、检索索引、建筑轮廓与楼层数据
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+Geofabrik 2026-12-25T21:21:35Z  https://download.geofabrik.de/asia/china/tianjin/
+各类楼高的来源与估算方式见 buildings/credits.txt。

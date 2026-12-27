@@ -1,0 +1,34 @@
+上海 CMAB 补充建筑 · WGS84 · 地图边界 [[31.02, 121.09], [31.46, 121.77]]
+CMAB，张晔成等（2025）。https://doi.org/10.6084/m9.figshare.27992417
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/datasets/DannHiroaki/China-Building-Footprints-CMAB-Mirror
+对照 © OpenStreetMap contributors，ODbL 1.0 https://www.openstreetmap.org/copyright
+文件组 21/21，源记录 585033，图幅内有效高度轮廓 477091。
+简化空面 6162，图内噪点或狭长面 6137，已有建筑覆盖 98207，同源重复 13。
+图内清洗后 470954 个轮廓中，已有结构重叠剔除 20.85%，增量保留 79.14%。
+匹配锚点 61745，局部平移 382202，匹配中心距离中位数由 5.96 米降至 3.44 米。
+保留轮廓 372734，量化并拆分内院后 379476 个体块，429 个瓦片。
+保留原字段 Height 的米值，属于模型估高。来源编号 6。按原投影反算 WGS84，简化并去重。
+水域复核采用 Geofabrik 2026-12-25T21:21:35Z 的 OSM 水面，保留岛屿和内环。剔除水面覆盖至少 65% 的 696 个体块，最终 378780 个，共 429 个瓦片。
+
+processed_3315_20240921_all.shp
+processed_3361_20240128_all.shp
+processed_3359_20231021_all.shp
+processed_986_20230610_all.shp
+processed_3414_20230610_all.shp
+processed_1009_20230610_all.shp
+processed_3428_20230528_all.shp
+processed_3409_20230327_all.shp
+processed_3318_20230327_all.shp
+processed_3302_20230103_all.shp
+processed_3665_20220606_all.shp
+processed_3322_20220606_all.shp
+processed_3430_20220531_all.shp
+processed_3329_20220527_all.shp
+processed_1021_20220527_all.shp
+processed_3380_20220417_all.shp
+processed_1019_20220102_all.shp
+processed_1004_20211125_all.shp
+processed_3336_20211114_all.shp
+processed_3287_20211114_all.shp
+processed_shanghai_20201231_all.shp

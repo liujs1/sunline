@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>悬日地图 · 日月星空机位规划</title>
+    <link rel="icon" href="/sunline.svg" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="brand"><img src="/sunline.svg" width="38" height="38" alt="" />悬日地图</div>
+      <span class="divider"></span>
+      <div class="city-select">
+        <button class="region" id="region" title="选择城市" aria-expanded="false">
+          <i data-i="map-pin"></i><span id="city-name">北京市</span><i data-i="chevron-down"></i>
+        </button>
+        <div id="city-list" hidden></div>
+      </div>
+      <div class="celestial-nav" aria-label="天体选择">
+        <button data-sky="sun" aria-pressed="true"><i data-i="sun"></i>太阳</button>
+        <button data-sky="moon"><i data-i="moon-star"></i>月亮</button>
+        <button data-sky="milkyway"><i data-i="orbit"></i>银河</button>
+        <button id="deep" aria-expanded="false">
+          <i data-i="telescope"></i><span>深空</span><i data-i="chevron-down"></i>
+        </button>
+        <div id="deep-list" hidden></div>
+      </div>
+      <nav>
+        <button id="search-location" aria-label="搜索地点" title="搜索地点">
+          <i data-i="search"></i><span>搜索地点</span>
+        </button>
+        <button id="photos" aria-label="摄影作品" title="摄影作品">
+          <i data-i="images"></i><span>摄影作品</span>
+        </button>
+        <button id="help" aria-label="使用指南"><i data-i="circle-help"></i><span>使用指南</span></button>
+        <span class="divider"></span>
+        <button id="saved"><i data-i="bookmark"></i><span>我的机位</span><b id="count" hidden></b></button>
+      </nav>
+    </header>
+    <main>
+      <div id="map" aria-label="北京机位地图"></div>
+      <canvas id="sc-layer" aria-hidden="true"></canvas>
+      <div id="sc-edit"></div>
+      <div id="sc-guides" aria-hidden="true"></div>
+      <div id="free-direction"></div>
+      <aside id="sc-panel" aria-label="范围找机位" hidden></aside>
+      <section id="sc-card" aria-label="选中机位" hidden>
+        <div class="site-summary">
+          <div class="site-intro"><span id="sc-place-kind"></span><strong id="sc-place-title"></strong></div>
+          <span id="sc-place-data"></span>
+          <div class="sc-site-tools">
+            <button id="sc-copy" aria-label="复制候选点坐标"><span id="sc-place-coord"></span><i data-i="copy"></i></button>
+            <button id="sc-locate" title="定位到候选机位" aria-label="定位到候选机位"><i data-i="locate-fixed"></i></button>
+            <button id="sc-view-line">查看全线</button>
+            <button id="sc-restore-view" hidden>返回原视图</button>
+          </div>
+          <p id="sc-hint"></p>
+        </div>
+        <button id="sc-close" aria-label="关闭点位详情"><i data-i="x"></i></button>
+        <div class="site-config">
+          <div class="site-inputs">
+            <label><span id="sc-surface-text">楼顶高</span><input id="sc-surface" type="number" min="0" max="990" step="any" required> m</label>
+            <label>架高<input id="sc-eye" type="number" value="1.6" min="0.1" max="10" step="any" required> m</label>
+            <b id="sc-combined"></b>
+          </div>
+          <div class="site-actions">
+            <button id="sc-site-target">设为目标</button><button id="sc-city">3D 架设</button>
+            <button id="sc-mount">设为机位</button><button id="sc-preview">取景</button>
+          </div>
+        </div>
+      </section>
+      <aside id="planner" aria-label="机位规划">
+        <div class="sun-card">
+          <div id="sky-art" aria-hidden="true"></div>
+          <span class="sun-title"><i data-i="sunrise"></i><span id="body-title">日出时间</span></span>
+          <div class="sun-time" id="time"></div>
+          <div id="sky-detail"></div>
+          <button id="collapse" aria-label="收起面板"><i data-i="chevron-down"></i></button>
+        </div>
+        <div class="fields">
+          <div id="shooting-mode" role="group" aria-label="拍摄方式">
+            <button id="fixed-mode" aria-pressed="true"><i data-i="building2"></i>固定目标</button>
+            <button id="free-mode" aria-pressed="false"><i data-i="navigation"></i>不固定目标</button>
+          </div>
+          <div id="plan-origin" hidden>
+            <span></span><button id="restore-origin" hidden>回原位</button>
+            <button id="clear-origin">移除作品机位</button>
+          </div>
+          <div class="field" id="free-position" hidden>
+            <div class="caption">
+              <span>相机位置</span>
+              <button id="pick-free"><i data-i="scan"></i><span>放置相机</span></button>
+            </div>
+            <button class="control" id="free-coords" aria-label="编辑机位经纬度"></button>
+          </div>
+          <div class="field target">
+            <div class="caption">
+              <label for="place">目标建筑</label
+              ><button id="pick"><i data-i="scan"></i><span>地图选点</span></button>
+            </div>
+            <div class="control search">
+              <i data-i="search"></i>
+              <input
+                type="text"
+                role="combobox"
+                aria-expanded="false"
+                aria-controls="places"
+                id="place"
+                placeholder="搜索建筑、道路、天桥或坐标"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="dropdown" aria-label="选择目标建筑"><i data-i="chevron-down"></i></button>
+            </div>
+            <div id="places" role="listbox" hidden></div>
+          </div>
+          <div class="field">
+            <div class="caption"><label for="date">拍摄日期</label><button id="today">今天</button></div>
+            <div class="control date">
+              <button id="prev" aria-label="前一天"><i data-i="chevron-left"></i></button>
+              <div class="date-center">
+                <i data-i="calendar-days"></i><span id="day"></span
+                ><input type="date" id="date" min="1900-01-01" max="2100-12-31" aria-label="拍摄日期" />
+              </div>
+              <button id="next" aria-label="后一天"><i data-i="chevron-right"></i></button>
+            </div>
+          </div>
+          <div class="guides">
+            <label class="guide forward">
+              <svg width="29" height="16" viewBox="0 0 29 16">
+                <path
+                  d="M1 8h26"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+                <circle cx="14.5" cy="8" r="4.3" fill="currentColor" />
+              </svg>
+              <span id="guide-title">日出方位</span><strong id="azimuth"></strong
+              ><input aria-label="日出延长线" type="checkbox" role="switch" id="showSun" checked />
+            </label>
+            <label class="guide reverse">
+              <svg width="29" height="16" viewBox="0 0 29 16">
+                <path
+                  d="M1 8h27"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-dasharray="5 5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <span>反向延长线</span><strong id="back"></strong
+              ><input aria-label="反向延长线" type="checkbox" role="switch" id="showBack" checked />
+            </label>
+          </div>
+          <div class="camera-tools">
+            <button id="pick-camera" title="点击地图设置机位">
+              <i data-i="camera"></i><span id="placement">设机位</span>
+            </button>
+            <button id="snap" aria-pressed="true"><i data-i="magnet"></i>吸附</button>
+            <button id="align">固定机位</button>
+          </div>
+          <div class="distance" id="target-distance">
+            <div class="caption">
+              <label for="distance">机位距离</label
+              ><label class="number-box"
+                ><input
+                  id="km"
+                  type="number"
+                  aria-label="机位距离（千米）"
+                  min="0.01"
+                  step="0.001"
+                />km</label
+              >
+            </div>
+            <input
+              type="range"
+              min="0.01"
+              max="10"
+              step="0.001"
+              value="3.5"
+              id="distance"
+              aria-label="机位距离"
+            />
+            <div class="ends">
+              <span id="deviation"></span
+              ><button id="scale" title="扩大滑块量程，数值框可直接输入任意距离"></button>
+            </div>
+          </div>
+          <div id="free-aim" class="distance" hidden>
+            <div class="caption">
+              <label for="free-bearing">拍摄朝向</label>
+              <label class="number-box"><input type="number" id="free-bearing" step="0.1" inputmode="decimal" aria-label="真北方位角">°</label>
+            </div>
+            <input id="free-pan" type="range" min="0" max="360" step="0.1" aria-label="调整拍摄朝向">
+            <div class="ends"><span>拖动地图上的蓝色箭头调整朝向</span><button id="face-sky">对准太阳</button></div>
+          </div>
+          <div class="plan-actions">
+            <button id="preview3d" class="primary"><i data-i="camera"></i>3D 取景</button>
+            <button id="save" aria-label="保存机位" title="保存机位">
+              <i data-i="bookmark-plus"></i><span>保存机位</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+      <div class="modes" aria-label="底图">
+        <button id="street" aria-pressed="true"><i data-i="map"></i>地图</button>
+        <button id="terrain" aria-pressed="false"><i data-i="mountain"></i>地形</button>
+        <button id="city3d" aria-label="3D 地图" title="3D 地图 · 选择架设位置">
+          <i data-i="box"></i>3D
+        </button>
+      </div>
+      <div id="map-dock">
+        <div id="terrain-controls" hidden></div>
+        <div id="sc-quick">
+          <button id="sc-open" aria-pressed="false"><i data-i="radar"></i>范围找机位<i data-i="chevron-right"></i></button>
+          <button id="sc-layers" aria-expanded="false" aria-label="点位图层" title="点位图层"><i data-i="layers"></i><span>机位点</span><i data-i="chevron-down"></i></button>
+          <div id="sc-filter" class="sc-toggle-group"></div>
+        </div>
+      <div class="track-switches" role="group" aria-label="全天轨迹">
+        <label class="guide" title="太阳全天轨迹"
+          ><i data-i="sun"></i><span>太阳轨迹</span
+          ><input type="checkbox" aria-label="太阳轨迹" id="sun-track" role="switch" checked
+        /></label>
+        <label class="guide" title="月亮全天轨迹"
+          ><i data-i="moon"></i><span>月亮轨迹</span
+          ><input type="checkbox" aria-label="月亮轨迹" id="moon-track" role="switch"
+        /></label>
+      </div>
+      </div>
+      <div class="map-tools">
+        <div class="compass" aria-label="地图上方为正北" title="上北下南">
+          <b>N</b
+          ><svg viewBox="0 0 20 36" width="18" height="28" aria-hidden="true">
+            <path fill="#ec5a43" d="M10 0 18 19 10 16 2 19Z" />
+            <path fill="#434c57" d="M10 36 2 19 10 16 18 19Z" />
+          </svg>
+        </div>
+        <button id="focus" title="回到当前机位与建筑" aria-label="居中显示机位与建筑">
+          <i data-i="locate-fixed"></i>
+        </button>
+        <div class="zoom">
+          <button id="zoomIn" aria-label="放大"><i data-i="plus"></i></button>
+          <button id="zoomOut" aria-label="缩小"><i data-i="minus"></i></button>
+        </div>
+      </div>
+      <div class="coordinates">
+        <button id="find-align" title="根据当前机位与目标搜索对齐日期">
+          <i data-i="calendar-days"></i>找对齐日期</button
+        ><span class="divider"></span>
+        <button id="coords" title="编辑机位坐标" aria-label="输入机位坐标"></button
+        ><button id="copy" aria-label="复制机位经纬度" title="复制 WGS84 经纬度">
+          <i data-i="copy"></i>
+        </button>
+      </div>
+      <section id="timeline" aria-label="天体全天轨迹">
+        <div class="time-header">
+          <button id="play-day" aria-label="播放全天轨迹"><i data-i="play"></i></button>
+          <input id="day-clock" type="time" aria-label="观测时间" />
+          <span id="sky-state" hidden></span>
+          <div class="events">
+            <button id="evt-rise">日出</button>
+            <button id="evt-transit">正午</button>
+            <button id="evt-set">日落</button>
+            <button id="best-time" title="选择夜间天体最高的时刻" hidden>夜间最高</button>
+          </div>
+          <button id="chart-toggle" aria-expanded="true" aria-label="展开或收起轨迹">
+            <i data-i="chevron-down"></i>
+          </button>
+        </div>
+        <div class="curve-area">
+          <canvas id="curve"></canvas>
+          <div class="curve-hand"></div>
+          <input id="scrub" type="range" min="0" max="1439" step="1" />
+        </div>
+        <div class="axis-labels">
+          <span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span
+          ><span>24</span>
+        </div>
+      </section>
+      <div id="credit">
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+          >© OpenStreetMap 贡献者</a
+        ><a href="/terrain/credits.txt" target="_blank" hidden id="terrain-credit">地形：Mapzen · USGS</a>
+      </div>
+      <div id="pick-tip" hidden>点击地图设置目标建筑<button id="cancel-pick">取消</button></div>
+      <div id="toast" role="status" hidden></div>
+    </main>
+    <dialog id="finder" aria-label="3D 模拟取景">
+      <div class="vf-heading">
+        <i data-i="camera"></i>
+        <h2>3D 取景</h2>
+        <span id="vf-name"></span>
+        <div class="vf-actions">
+          <button id="vf-trees" aria-label="树木遮挡" title="显示或隐藏树木遮挡" aria-pressed="true">
+            <i data-i="trees"></i><span>树木遮挡</span>
+          </button>
+          <button id="vf-thirds" aria-label="三分构图线" title="三分构图线" aria-pressed="false">
+            <i data-i="grid3x3"></i>
+          </button>
+          <button id="vf-bookmark" title="保存机位和取景参数" aria-label="保存构图">
+            <i data-i="bookmark-plus"></i><span>保存构图</span>
+          </button>
+          <button id="vf-download" title="导出取景图 PNG" aria-label="导出取景图">
+            <i data-i="download"></i>
+          </button>
+        </div>
+        <button id="vf-close" aria-label="关闭取景器"><i data-i="x"></i></button>
+      </div>
+      <div class="vf-layout">
+        <div class="vf-view">
+          <div class="vf-stage">
+            <div class="vf-picture">
+              <canvas
+                id="vf-canvas"
+                tabindex="0"
+                aria-label="三维取景画面，拖动构图，滚轮调整焦距，方向键微调"
+              ></canvas>
+              <span class="vf-grid" hidden></span>
+              <span class="vf-corners"></span>
+              <div id="vf-state" role="status">正在载入楼宇和地形…</div>
+              <div id="vf-notice" hidden></div>
+              <div id="vf-feedback" role="status" hidden></div>
+            </div>
+            <section class="vf-timeline" aria-label="拍摄时间轴">
+              <div class="vf-timebar">
+                <div class="vf-clock">
+                  <label id="vf-delta" for="vf-time" title="北京时间 UTC+8">拍摄时间</label>
+                  <button id="vf-earlier" title="前一分钟" aria-label="前一分钟">
+                    <i data-i="chevron-left"></i>
+                  </button>
+                  <input type="time" step="1" id="vf-time" aria-label="取景器拍摄时间" />
+                  <button id="vf-later" title="后一分钟" aria-label="后一分钟">
+                    <i data-i="chevron-right"></i>
+                  </button>
+                  <button id="vf-rise">回到计划</button>
+                </div>
+                <div class="vf-solar">
+                  <span id="vf-position"></span><strong id="vf-visibility"></strong>
+                </div>
+              </div>
+              <div class="vf-rail">
+                <canvas id="vf-track" aria-hidden="true"></canvas>
+                <span class="vf-playhead" aria-hidden="true"></span>
+                <input id="vf-offset" type="range" min="0" max="1439" step="1" aria-label="全天拍摄时间" />
+              </div>
+              <div class="vf-ticks" aria-hidden="true">
+                <span>00</span><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span
+                ><span>24</span>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="vf-sidebar">
+          <div class="vf-tabs" aria-label="相机设置">
+            <button aria-controls="vf-lens-panel" aria-pressed="true">镜头与画幅</button>
+            <button aria-controls="vf-angle-panel" aria-pressed="false">构图方向</button>
+            <button aria-controls="vf-height-panel" aria-pressed="false">架设高度</button>
+          </div>
+          <div class="vf-controls">
+            <section class="vf-section vf-active" id="vf-lens-panel" aria-label="镜头与画幅">
+              <div class="vf-row">
+                <label for="vf-mm">镜头实际焦距</label>
+                <label class="vf-input">
+                  <input
+                    type="number"
+                    inputmode="decimal"
+                    id="vf-mm"
+                    min="12"
+                    max="1200"
+                    step="0.1"
+                    value="105"
+                    aria-label="焦距毫米"
+                  />
+                  mm
+                </label>
+              </div>
+              <input type="range" min="0" max="1000" step="1" id="vf-zoom" aria-label="变焦" />
+              <div class="vf-presets" id="vf-lenses"></div>
+              <div class="vf-sensors" aria-label="画幅">
+                <button data-crop="1" aria-pressed="true">全画幅</button>
+                <button data-crop="1.5" aria-pressed="false">APS-C ×1.5</button>
+              </div>
+              <div class="vf-sub" id="vf-optics"><span id="vf-equivalent"></span><span>3:2</span></div>
+            </section>
+            <section class="vf-section" id="vf-angle-panel" aria-label="构图方向">
+              <div class="vf-row">
+                <h3>构图方向</h3>
+                <button id="vf-level" title="仰角归零">恢复水平</button>
+              </div>
+              <div class="vf-angles">
+                <label for="vf-yaw">朝向</label>
+                <input type="range" min="0" max="360" step="0.1" id="vf-pan" aria-label="环视" />
+                <label class="vf-input"
+                  ><input
+                    id="vf-yaw"
+                    aria-label="相机朝向"
+                    inputmode="decimal"
+                    type="number"
+                    step="0.1"
+                  />°</label
+                >
+                <label for="vf-pitch">仰角</label>
+                <input type="range" min="-85" max="89" step="0.1" id="vf-tilt" aria-label="调节仰角" />
+                <label class="vf-input"
+                  ><input
+                    id="vf-pitch"
+                    aria-label="相机仰角"
+                    type="number"
+                    min="-85"
+                    max="89"
+                    step="0.1"
+                  />°</label
+                >
+              </div>
+              <div class="vf-aim">
+                <button id="vf-center" title="重新对准目标建筑" aria-label="对准建筑">
+                  <i data-i="scan"></i><span>对准建筑</span>
+                </button>
+                <button id="vf-sun" title="将太阳移到画面中央" aria-label="对准太阳">
+                  <i data-i="sun"></i><span>对准太阳</span>
+                </button>
+              </div>
+            </section>
+            <section class="vf-section" id="vf-height-panel" aria-label="架设高度">
+              <div class="vf-row">
+                <label for="vf-eye">相机离地高度</label>
+                <label class="vf-input">
+                  <input
+                    id="vf-eye"
+                    type="number"
+                    inputmode="decimal"
+                    min="0.1"
+                    max="1000"
+                    step="0.1"
+                    value="60"
+                    aria-label="相机离地高度，米"
+                    title="相机离地高度 0.1–1000 米"
+                  />
+                  m
+                </label>
+              </div>
+              <div id="vf-heights" class="vf-presets"></div>
+              <div class="vf-sub" id="vf-ground"></div>
+            </section>
+            <details id="vf-info">
+              <summary>模型来源与精度</summary>
+              <p id="vf-model"></p>
+              <p id="vf-tree-info"></p>
+              <p class="vf-data-links">
+                <a id="vf-cmab-credit" href="/cmab/credits.txt" target="_blank" rel="noopener">CMAB 楼宇</a> ·
+                <a id="vf-structure-credit" href="/structures/credits.txt" target="_blank" rel="noopener">OSM 补充结构</a> ·
+                <a id="vf-inferred-credit" href="/inferred-buildings/credits.txt" target="_blank" rel="noopener">CNBH 推断轮廓</a> ·
+                <a id="vf-vegetation-credit" href="/vegetation/credits.txt" target="_blank" rel="noopener">树冠分布与高度</a>
+              </p>
+              <p>
+                夜空采用 HYG 星表与 NASA 银河和月面影像，星系轮廓、窗灯、光照为示意。<a
+                  href="/stars/credits.txt"
+                  target="_blank"
+                  rel="noopener"
+                  >星空资料与许可</a
+                >
+              </p>
+              <p id="vf-coverage"></p>
+              <p id="vf-size-check"></p>
+              <a href="/streets/credits.txt" target="_blank" rel="noopener">查看道路和桥梁数据来源</a>
+              <p>
+                楼体来自
+                <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+                  >© OpenStreetMap 贡献者</a
+                >。优先用资料楼高和标注高度，其余按楼层、<a
+                  href="https://doi.org/10.5281/zenodo.7923866"
+                  target="_blank"
+                  rel="noopener"
+                  >CNBH 2020</a
+                >
+                或用途估高。地形来自
+                <a href="/terrain/credits.txt" target="_blank" rel="noopener">Mapzen · USGS</a>。
+              </p>
+              <p>
+                地标外形、立面和光照为示意。缺失楼宇、树木、屋顶设施和大气差异会影响实际可见性。离地高度为模拟值，请核实机位可达性。<a
+                  href="/buildings/credits.txt"
+                  target="_blank"
+                  rel="noopener"
+                  >查看楼高出处</a
+                >
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="dialog" aria-labelledby="title">
+      <header>
+        <h2 id="title"></h2>
+        <button aria-label="关闭" id="close"><i data-i="x"></i></button>
+      </header>
+      <div id="content"></div>
+    </dialog>
+    <template id="guide">
+      <section class="instructions">
+        <h3>载入模拟构图</h3>
+        <div class="examples">
+          <button data-demo="sun">中国尊悬日 · 400 mm</button>
+          <button data-demo="moon">月升楼顶 · 600 mm</button>
+          <button data-demo="milkyway">夏夜银河 · 24 mm</button>
+          <button data-demo="m31">仙女座星系 · 200 mm</button>
+          <button data-demo="cctv">央视总部 · 105 mm</button>
+        </div>
+        <h3>选择城市、建筑和机位</h3>
+        <p>
+          选择「不固定目标」后，可直接点地图放置相机，也可选择楼顶或桥面架设。拖蓝色箭头或输入从真北顺时针量取的方位角，点「3D 取景」查看该方向的画面。
+        </p>
+        <p>
+          在顶栏切换北京、上海或天津。搜索地标、输入 WGS84
+          坐标，或点「地图选点」后指定目标。拖动蓝色相机自由选位，也可点击坐标输入精确位置。
+        </p>
+        <p>
+          蓝色虚线是天体方位的反向延长线。相机靠近它会吸附，按住 Alt
+          可临时跳过。点「固定机位」后，日期和时间只改变参考方向。点「回到线上」恢复自动对齐。距离框可直接输入千米数，＋可扩大滑块量程。
+        </p>
+        <h3>在地图上找机位</h3>
+        <p>
+          在地图或地形上点天桥、高架、楼顶和山地标记。放大到街区后可直接点楼面和桥面，输入承载面高度和相机架高，点「取景」检查遮挡。
+        </p>
+        <p>
+          点「范围找机位」，以目标建筑为圆心设置扇区。中心方位从真北顺时针量起，夹角为两边合计的角度。「沿反向线」跟随拍摄日期和天体变化，手动旋转扇区后方向固定。
+        </p>
+        <p>
+          「框选」可以拖出矩形或点两个对角。「多边形」可逐点勾画，点起点闭合。拖动边界上的圆点可调整范围。点地图上的数字查看组内机位，点图标或列表项原地预览。点「查看全线」同时查看机位和目标，点「返回原视图」恢复之前的视角。
+        </p>
+        <h3>比较楼高</h3>
+        <p>
+          切换到「地形」，在「立体地形」中拖动倾角、旋转滑块，按色带比较楼高。手机上先点「视角」。缩远时楼体会简化并放大高度，点位详情显示模型中的实际数值。
+        </p>
+        <h3>使用摄影作品反推机位</h3>
+        <p>
+          打开顶栏「摄影作品」查看参考照片或导入本机照片。载入后会回到拍摄计划，点作品名旁的「移除作品机位」可恢复原机位。照片含 GPS
+          时可直接使用机位；缺少坐标时，在画面中点出楼顶和楼底，补充等效焦距、楼高和镜头真北朝向。绿色虚线沿作品机位和目标延伸，开启吸附后可沿线换机位。
+        </p>
+        <h3>从 3D 地图架设相机</h3>
+        <p>
+          点「3D」后拖动平移，按住 Shift
+          或右键拖动可旋转和倾斜。选择楼体、立交桥或人行天桥，设置楼顶、楼梯窗格、桥面或地面机位。窗格是按楼体外墙推算的候选位置，桥面高度可手动修正。
+        </p>
+        <h3>如何判断太阳或月亮会不会落在楼顶</h3>
+        <p>
+          固定机位后选「找对齐日期」，点「估算楼顶」或输入表观高度。候选时刻按水平和垂直方向合成的角距排序。选中一行可应用到地图，再进入
+          3D 取景检查前景遮挡。
+        </p>
+        <h3>查看全天轨迹</h3>
+        <p>
+          右上方可独立开关太阳与月亮轨迹。地图以相机为中心显示天空投影，上方为北，离中心越近表示高度角越大，刻度为北京时间整点。底部曲线表示天体中心的高度角，虚线段在几何地平线下。点升落时间或拖动曲线查看方位。「夜间最高」按
+          5 分钟采样，选择太阳低于 −12° 时目标最高的时刻。地平线附近还需考虑折射。全部时间均为北京时间。
+        </p>
+        <h3>3D 取景与收藏</h3>
+        <p>
+          拖动画面转向，滚轮变焦，或输入焦距、朝向和仰角。1.6
+          米模拟地面视角，楼顶请按实际离地高度调整。取景器中可保存构图、导出带参数的图片。收藏存储在本浏览器。
+        </p>
+        <p>
+          日出采用
+          <a target="_blank" href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA / Meeus 公式</a
+          >，其余天体使用 Astronomy Engine。地图与楼宇来自
+          <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap 贡献者</a
+          >，部分楼高为估算。<a href="/terrain/credits.txt" target="_blank">地形来源</a> ·
+          <a href="/stars/credits.txt" target="_blank">星空来源</a>。拍摄前请核实地面条件、天气和实际遮挡。
+        </p>
+      </section>
+    </template>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

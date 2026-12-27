@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice">
+ <defs>
+  <linearGradient id="sky" x1=".08" y1="0" x2=".5" y2="1">
+   <stop stop-color="#fff5e4"/><stop offset=".42" stop-color="#ffe5c4"/><stop offset=".76" stop-color="#ffcb92"/><stop offset="1" stop-color="#ffac69"/>
+  </linearGradient>
+  <radialGradient id="sun"><stop offset=".32" stop-color="#fff9cf"/><stop offset=".59" stop-color="#ffefab" stop-opacity=".65"/><stop offset="1" stop-color="#ffe0a5" stop-opacity="0"/></radialGradient>
+  <linearGradient id="mist"><stop stop-color="#fff2db" stop-opacity=".8"/><stop offset=".58" stop-color="#ffebcb" stop-opacity="0"/></linearGradient>
+  <linearGradient id="tower" x2="1" y2=".32"><stop stop-color="#bd633c"/><stop offset="1" stop-color="#a64f38"/></linearGradient>
+  <pattern id="panes" width="4" height="3.5" patternUnits="userSpaceOnUse"><path d="M1 1h1.6" stroke="#ffce85" stroke-width=".7" opacity=".6"/></pattern>
+  <pattern id="city" width="120" height="40" patternUnits="userSpaceOnUse">
+   <path d="M0 40V28h4V18h3v-3h3v3h2v10h6V12h5v6h4v16h3V22h5V9h4v4h3v13h2v-5h7v4h5V12h5v14h5V3h7v3h2v9h5v16h4V11h8v16h2V17h4v-5h4v3h2v15h4V21h4v-5h2v-6h6v30Z" fill="#e99558"/>
+  </pattern>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="3" stitchTiles="stitch"/></filter>
+ </defs>
+ <path fill="url(#sky)" d="M0 0h360v144H0z"/>
+ <circle fill="url(#sun)" cx="240" cy="84" r="100"/>
+ <circle fill="#fffee6" cx="240" cy="84" r="35"/>
+ <g stroke-linecap="round" fill="none">
+  <path d="M122 47q35-3 45-1m-12 3h43m89-26h42m-33 3h64M0 76h48m138 8h43m-22 4h56m3-25h70m-16 5h47" stroke="#fff7df" opacity=".75" stroke-width="1.1"/>
+  <path d="M118 56h28m67-20h45m-96 51h30m65-11h28m-75 14h18M0 105h48" stroke="#fffef4" opacity=".6" stroke-width=".7"/>
+ </g>
+ <g fill="none" stroke="#a35a32" stroke-linecap="round" stroke-width="1.15">
+   <path d="M174 41q3.5-.5 5.6 2.3 1.6-4.1 5.6-5.2m6-8q2.8-.1 4.1 1.7 1.2-2.8 4-3.3m-5 21q2.3-.5 3.7 1.2 1-2.1 3.6-2.6"/>
+ </g>
+ <path fill="#f8b274" opacity=".65" d="M0 102l13-3 8 1 16-4 19 3 26-5 8 1 18-3 12 5 14-4 19 2 10-4 7 1 8 3 12-2 13 1 17-1 13 4 13 3 20-7 8 2 17-9 9 1 16-7 11 1 14-9 10 2 13-6v79H0Z"/>
+ <path fill="#f7a765" d="M0 97l22 5 9-2 12 4 17-2 22 4 7-3 6 1 13-4 15 3 15-4 8 3 16-2 20 6 19-5 19 5 23-4 15 3 25-5 26 4 33-13 18 1v52H0Z"/>
+ <path fill="url(#city)" d="M0 107h360v37H0z" transform="translate(0 -7)"/>
+ <path fill="#dc8851" d="M0 125h26v-7h6v-5h6v6h19v-9h7v8h21v-11h14v3h11v-7h4v-8h9v18h9V89h6v-3h4v3h4v29h8V94h6v-8h2v-6h2v6h4v12h5v14h9V83h7V71h2v-6h1v6h3v10h2v31h29v-6h7v7h11V95h6v12h13V81h9v18h7V92h14v20h13V79h8v-7h5v18h10V61h4v-4h1v4h4v51h7V84h9v20h9v41H0Z"/>
+ <path fill="#cb7547" d="M0 135h12v-10h14v4h13v-5h5v-7h12v12h14v-13h8v-5h7v12h12v-8h10v10h4v-18h8v15h13v-7h7v5h4v-8h9V98h11v22h9v-11h7V94h7v16h13v14h18v-6h8v-6h11v-5h9v15h9V87h4v-3h4v3h2v32h28V94h5v-6h8v20h8V77l8-8 6 4v33h4V54l10-6 6 4v80h12v-18h7v31H0Z"/>
+ <!-- The cantilevered CCTV headquarters and the curved sides of China Zun. -->
+ <path fill="#b56643" fill-rule="evenodd" d="M206 124l-8-37 14-8 18 3-2 13 7 29Zm7-10 11 3-3-17-10-3Z"/>
+ <path fill="#efaa68" d="m198 87 14-8 18 3-15 7Zm0 0 7 1 6 34-5 2Z"/>
+ <path fill="url(#tower)" d="M277 31q10-3 22 0-6 52 1 98h-24q7-46 1-98Z"/>
+ <path fill="#ee9e5c" d="M277 31l8 2q4 45-1 97h-8q7-48 1-99Z"/>
+ <path fill="#8e4332" opacity=".55" d="M295 32l4-1q-6 54 1 98h-4q-6-57-1-97Z"/>
+ <path stroke="#ffcb82" fill="none" stroke-width=".8" d="M277 31q12 3 22 0m-18 1q6 52-1 90m3-89q6 35 0 82"/>
+ <path fill="url(#panes)" d="M313 77l8-8 6 4v33h4V54l10-6 6 4v80h-34Z"/>
+ <path fill="#a95b3e" d="M0 141v-9h10v3h19v-5h8v2h7v-3h9v-4h15v7h11v-7h14v8h12v-7h10v6h15v-5h7v-5h9v3h7v-3h9v9h9v-3h14v-6h10v-12h5v19h9v-4h16v3h10v-12h6v-3h3v3h6v13h9v-11h7v-13h5v33h9v-13h9v-6h6v-13h12v10h8v-13h5v-5h3v5h5v19h5v-10h13V90h6v-4h7v4h5v54H0Z"/>
+ <path fill="url(#mist)" d="M0 0h360v144H0z"/>
+ <path fill="#8d4b38" opacity=".8" d="M90 144l5-4h28v-3h9v-5h11v9h6v-4h12v-4h12v-5h7v6h13v-2h8v3h15v-6h9v7h8v-5h7v3h14v-7h8v6h13v-3h8v-4h8v5h13v-7h16v-6h7v8h9v-3h12v-15h12v37Z"/>
+ <path filter="url(#grain)" opacity=".045" d="M0 0h360v144H0z"/>
+</svg>

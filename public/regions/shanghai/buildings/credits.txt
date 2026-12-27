@@ -1,0 +1,20 @@
+上海建筑轮廓与楼高
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/china/shanghai/
+建筑按主体外轮廓简化。坐标为 WGS84，高度单位为米，地形高程另计。
+height  893 栋使用 OpenStreetMap 标注的高度。
+reference  1 栋使用下列公开资料。
+levels  7064 栋由 OpenStreetMap 地上楼层数推算，办公及商业每层 3.8 米，其他每层 3.1 米。
+estimate  65187 栋根据用途和占地面积估算。
+cnbh  51647 栋取轮廓内有效像元的高度中位数，属于模型估计。
+Wanben Wu (2023). CNBH-10 m, 2020. https://doi.org/10.5281/zenodo.7923866
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 截取上海城区并按建筑聚合。
+
+和平饭店  41.8 m  https://www.openstreetmap.org/relation/2376366  OSM levels
+上海环球金融中心  492.0 m  https://www.openstreetmap.org/way/10691100  OSM height
+外滩中心  198.9 m  https://www.openstreetmap.org/way/10726438  OSM height
+震旦国际大楼  185.0 m  https://www.openstreetmap.org/way/164970992  OSM height
+上海中心大厦  632.0 m  https://www.openstreetmap.org/way/165792123  OSM height
+金茂大厦  420.5 m  https://www.openstreetmap.org/way/376075961  OSM height
+东方明珠广播电视塔  468 m  https://www.openstreetmap.org/way/40778038  https://www.openstreetmap.org/way/524270641
+上海世茂广场  333.0 m  https://www.openstreetmap.org/way/51317372  OSM height

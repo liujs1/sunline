@@ -1,0 +1,88 @@
+.free-direction-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  --direction-blue: #1a61d0;
+}
+.free-direction-ray,
+.free-direction-handle,
+.free-direction-bearing {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.free-direction-ray,
+.free-direction-handle {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.free-direction-overlay:active :is(.free-direction-ray, .free-direction-handle) {
+  cursor: grabbing;
+}
+.free-direction-ray {
+  height: 24px;
+  margin-top: -12px;
+  transform-origin: left center;
+}
+.free-direction-ray::before {
+  content: '';
+  position: absolute;
+  inset: 10px 0;
+  border-radius: 3px;
+  background: var(--direction-blue);
+  box-shadow: 0 0 0 1.5px white;
+  mask-image: linear-gradient(90deg, #0008, #0009 var(--track-end), #000 calc(var(--track-end) + 10px));
+}
+.free-direction-handle {
+  width: 44px;
+  height: 44px;
+  margin: -22px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.free-direction-handle::before,
+.free-direction-handle::after {
+  content: '';
+  position: absolute;
+}
+.free-direction-handle::before {
+  inset: 6px;
+  background: var(--direction-blue);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 7px #133e7e55;
+}
+.free-direction-handle:is(:hover, :focus-visible)::before {
+  box-shadow: 0 0 0 5px #3276da35, 0 2px 8px #133e7e55;
+}
+.free-direction-handle::after {
+  width: 16px;
+  height: 16px;
+  background: white;
+  clip-path: polygon(4% 4%, 100% 50%, 4% 96%, 23% 50%);
+  transform: rotate(var(--direction)) translateX(1px);
+}
+.free-direction-bearing {
+  background: white;
+  color: #1556b6;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  border-radius: 7px;
+  box-shadow: 0 1px 5px #12396f33;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+@media (max-width: 460px) and (max-height: 800px) {
+  main.free-mode:not(.scouting) #map-dock .track-switches {
+    flex-direction: column;
+    gap: 4px;
+  }
+}

@@ -1,0 +1,22 @@
+HYG Star Database v4.0 © David Nash / Astronexus. CC BY-SA 4.0.
+https://github.com/astronexus/HYG-Database/tree/main/hyg/CURRENT
+https://raw.githubusercontent.com/astronexus/HYG-Database/main/hyg/CURRENT/hygdata_v40.csv.gz
+https://creativecommons.org/licenses/by-sa/4.0/
+hyg.bin is adapted from HYG: stars through visual magnitude 8, excluding the Sun.
+J2000 coordinates, visual magnitudes and B−V colour indices have been rounded,
+sorted by magnitude and compressed. This catalogue is shared under CC BY-SA 4.0.
+
+Milky Way | Deep Star Maps 2020, NASA's Scientific Visualization Studio, Ernie Wright (USRA).
+Gaia DR2 (Gaia team/ESA), UCAC3, Hipparcos-2 and Tycho-2.
+https://science.nasa.gov/svs/deep-star-maps-2020/
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004800/a004851/milkyway_2020_4k_gal.exr
+galaxy.webp is tone-mapped and downsampled from the galactic-coordinate faint-star layer.
+
+Moon | CGI Moon Kit, NASA's Scientific Visualization Studio, Ernie Wright (USRA).
+NASA/GSFC/Arizona State University. LRO Camera WAC mosaic.
+https://science.nasa.gov/svs/cgi-moon-kit/
+https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004700/a004720/lroc_color_2k.jpg
+moon.webp is a grayscale copy of the equirectangular lunar colour map.
+NASA media guidelines: https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Rebuild with uv run scripts/build-stars.py hygdata_v40.csv.gz milkyway_2020_4k_gal.exr lroc_color_2k.jpg

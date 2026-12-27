@@ -1,0 +1,17 @@
+北京 补充地上结构 · WGS84
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+Geofabrik 2026-12-25T21:21:35Z  https://download.geofabrik.de/asia/china/beijing/
+覆盖现有地形范围内的地上结构。以原建筑包为底，去除已覆盖面，保留有标高依据的突出部件。
+rows 与 buildings 的编码一致。metadata 按行记录类型、底部离地米数、OSM ID（正数 way，负数 relation）。
+高度优先使用标注和楼层。缺省墙高 2 米、城墙 4 米、顶棚 4.5 米，顶棚厚度约 0.4 米。
+未标注的独立塔状设施按类型估高 7 或 12 米，其他建筑沿用原建筑包的用途与面积估算。
+各类 OSM 对象数（同一对象可拆为多个体块）
+building  224
+part  941
+roof  352
+tower  156
+wall  3411
+按高度来源统计体块数
+estimate  17582
+height  1571
+levels  325

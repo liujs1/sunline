@@ -1,0 +1,335 @@
+#location-search {
+  --ls-side: 22px;
+  width: min(690px, calc(100vw - 28px));
+  height: min(645px, calc(100dvh - 48px));
+  max-height: calc(100dvh - 24px);
+  overflow: hidden;
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+}
+#location-search[open] {
+  display: flex;
+  flex-direction: column;
+}
+#location-search > :not(.ls-body) {
+  flex: none;
+}
+#location-search header {
+  position: static;
+  gap: 16px;
+  padding: 18px var(--ls-side) 15px;
+  border: none;
+}
+#ls-current {
+  margin-left: auto;
+  width: auto;
+  gap: 5px;
+  font-size: 13px;
+  color: #2768bd;
+  background: none;
+  border-radius: 6px;
+}
+#ls-current:hover {
+  color: #154d99;
+}
+#ls-current svg {
+  width: 16px;
+}
+#ls-close {
+  width: 32px;
+  height: 32px;
+}
+.ls-input {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  margin: 0 var(--ls-side);
+  padding: 0 8px 0 14px;
+  border-radius: 10px;
+  background: #f7f8f9;
+  border: 1px solid #e4e7eb;
+}
+.ls-input:focus-within {
+  background: white;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px #ff85231a;
+}
+.ls-scope {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+}
+#ls-city {
+  appearance: none;
+  color: var(--ink);
+  background: none;
+  border: none;
+  border-radius: 2px;
+  padding: 4px 19px 4px 0;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+#ls-city:focus-visible {
+  outline: 2px solid #ffb17b;
+  outline-offset: 2px;
+}
+.ls-scope svg {
+  position: absolute;
+  right: 0;
+  width: 15px;
+  height: 15px;
+  color: var(--gray);
+  pointer-events: none;
+}
+#ls-query {
+  min-width: 0;
+  flex: 1;
+  width: 0;
+  margin-left: 13px;
+  padding: 0 0 0 13px;
+  border: none;
+  border-left: 1px solid #dde1e6;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  font-size: 15px;
+}
+#ls-query::placeholder {
+  color: #8b929b;
+}
+#ls-clear {
+  width: 30px;
+  height: 34px;
+  color: var(--gray);
+}
+#ls-clear svg {
+  width: 15px;
+}
+.ls-filters {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 22px;
+  padding: 2px var(--ls-side) 0;
+  border-bottom: 1px solid var(--line);
+}
+.ls-filters::-webkit-scrollbar {
+  display: none;
+}
+.ls-filters button {
+  flex: none;
+  min-height: 47px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray);
+  border-bottom: 2px solid transparent;
+  padding: 3px 0 0;
+}
+.ls-filters button[aria-pressed='true'] {
+  color: #ca550f;
+  border-color: var(--orange);
+  font-weight: 600;
+}
+.ls-filters button:hover {
+  color: #ca550f;
+}
+.ls-filters button:focus-visible {
+  outline-offset: -2px;
+}
+.ls-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 6px 10px;
+}
+#ls-notice {
+  padding: 8px var(--ls-side);
+  color: #86522a;
+  background: #fff7ed;
+  font-size: 13px;
+}
+#ls-empty {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  text-align: center;
+  padding: 18px;
+}
+.ls-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  padding: 0 6px 0 12px;
+  border-radius: 9px;
+  border-bottom: 1px solid #f0f2f4;
+}
+.ls-row:last-child {
+  border-bottom-color: transparent;
+}
+.ls-row:hover {
+  background: #f6f8fa;
+}
+.ls-row[aria-selected='true'] {
+  background: #fff5ea;
+  border-bottom-color: transparent;
+}
+.ls-row [role='gridcell'] {
+  min-width: 0;
+}
+.ls-row button {
+  font-weight: 500;
+  font-size: 13px;
+  height: 34px;
+  border-radius: 7px;
+  padding: 0 10px;
+  color: #515c69;
+  white-space: nowrap;
+}
+.ls-row button[data-action='openCity'] {
+  color: #2b66ae;
+}
+.ls-row button:not([data-action='locate']):hover {
+  color: #b7490d;
+  background: #ffe3c8;
+}
+.ls-row button[data-action='locate'] {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  height: 65px;
+  width: 100%;
+  padding: 0 12px 0 0;
+  color: var(--ink);
+}
+.ls-row button[data-action='locate']:active {
+  transform: none;
+}
+.ls-row .ls-short {
+  display: none;
+}
+.ls-row [data-action='locate'] svg {
+  color: #8090a0;
+  width: 20px;
+  height: 20px;
+}
+.ls-row[aria-selected='true'] [data-action='locate'] svg {
+  color: #d56923;
+}
+.ls-row [data-action='locate'] span {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+.ls-row strong,
+.ls-row small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ls-row strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.ls-row small {
+  color: var(--gray);
+  font-size: 12px;
+  font-weight: 400;
+}
+#location-search footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px var(--ls-side);
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--gray);
+}
+@media (max-width: 560px) {
+  #location-search {
+    --ls-side: 14px;
+    width: calc(100vw - 16px);
+    max-width: none;
+    height: min(700px, calc(100dvh - 24px));
+    border-radius: 14px;
+  }
+  #location-search header {
+    padding-top: 13px;
+    padding-bottom: 11px;
+  }
+  #location-search h2 {
+    font-size: 17px;
+  }
+  .ls-input {
+    padding-left: 9px;
+    height: 44px;
+  }
+  #ls-city {
+    font-size: 13px;
+  }
+  #ls-query {
+    font-size: 16px;
+    margin-left: 9px;
+    padding-left: 9px;
+  }
+  #ls-query::placeholder {
+    font-size: 13px;
+  }
+  .ls-filters {
+    gap: 17px;
+  }
+  .ls-filters button {
+    min-height: 43px;
+  }
+  .ls-body {
+    padding: 4px 5px;
+  }
+  .ls-row {
+    padding: 0 3px 0 8px;
+  }
+  .ls-row button {
+    min-width: 38px;
+    height: 42px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .ls-row .ls-full {
+    display: none;
+  }
+  .ls-row .ls-short {
+    display: inline;
+  }
+  .ls-row button[data-action='locate'] {
+    gap: 8px;
+    padding-right: 2px;
+    height: 62px;
+  }
+  .ls-row [data-action='locate'] svg {
+    width: 16px;
+    height: 16px;
+  }
+  .ls-row strong {
+    font-size: 14px;
+  }
+  .ls-row small {
+    font-size: 11px;
+  }
+  #location-search footer span {
+    display: none;
+  }
+}
+@media (max-height: 460px) {
+  #location-search header {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  #location-search footer {
+    display: none;
+  }
+}

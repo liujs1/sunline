@@ -1,0 +1,36 @@
+北京建筑轮廓与楼高
+© OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright
+https://download.geofabrik.de/asia/china/beijing.html
+建筑按主体外轮廓简化。坐标为 WGS84，高度单位为米，地形高程另计。
+height  1606 栋使用 OpenStreetMap 标注的高度。
+reference  21 栋使用下列公开资料。
+levels  18906 栋由 OpenStreetMap 地上楼层数推算，办公及商业每层 3.8 米，其他每层 3.1 米。
+estimate  77195 栋根据用途和占地面积估算。
+cnbh  39096 栋取轮廓内有效像元的高度中位数，属于模型估计。
+Wanben Wu (2023). CNBH-10 m, 2020. https://doi.org/10.5281/zenodo.7923866
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 截取北京城区并按建筑聚合。
+
+国家体育场  68.5 m  https://www.openstreetmap.org/relation/563404  https://structure.tongji.edu.cn/info/1357/4193.htm
+央视总部大楼  234 m  https://www.openstreetmap.org/relation/7820447  https://www.arup.com/en-us/projects/china-central-television-headquarters/
+天安门城楼  34.7 m  https://www.openstreetmap.org/relation/8847697  https://bjaxiscloud.com.cn/mobile/news/details/1592809596708241410.html
+中央电视台电视文化中心  159 m  https://www.openstreetmap.org/way/116944495  https://en.wikipedia.org/wiki/Beijing_Television_Cultural_Center
+北京电视中心  239 m  https://www.openstreetmap.org/way/220881238  https://en.wikipedia.org/wiki/Beijing_TV_Centre
+正阳门城楼  43.65 m  https://www.openstreetmap.org/way/25109960  https://bjaxiscloud.com.cn/mobile/news/details/1592809596708241410.html
+景山万春亭  15.38 m  https://www.openstreetmap.org/way/26390235  https://bjaxiscloud.com.cn/mobile/news/details/1592809596708241410.html
+鼓楼  46.7 m  https://www.openstreetmap.org/way/267371087  https://bjaxiscloud.com.cn/mobile/news/details/1592809596708241410.html
+国家游泳中心  31 m  https://www.openstreetmap.org/way/29201257  https://en.wikipedia.org/wiki/Water_Cube
+望京SOHO T1  118 m  https://www.openstreetmap.org/way/327007845  https://www.zaha-hadid.com/architecture/wangjing-soho/
+望京SOHO T2  127 m  https://www.openstreetmap.org/way/327007846  https://www.zaha-hadid.com/architecture/wangjing-soho/
+望京SOHO T3  200 m  https://www.openstreetmap.org/way/327007847  https://www.zaha-hadid.com/architecture/wangjing-soho/
+中央电视塔  405.0 m  https://www.openstreetmap.org/way/403383764  OSM height
+钟楼  47.9 m  https://www.openstreetmap.org/way/425993664  https://bjaxiscloud.com.cn/mobile/news/details/1592809596708241410.html
+天坛祈年殿  38.2 m  https://www.openstreetmap.org/way/43921139  http://www.rmhb.com.cn/kzg/202303/t20230315_800325743.html
+颐和园佛香阁  36.44 m  https://www.openstreetmap.org/way/43977851  https://summerpalace.net.cn/longevity/detailqianshan/382.html
+国家大剧院  46.285 m  https://www.openstreetmap.org/way/4974233  https://zh.wikipedia.org/wiki/国家大剧院
+天宁寺塔  57.8 m  https://www.openstreetmap.org/way/532863319  OSM height
+北海白塔  35.9 m  https://www.openstreetmap.org/way/561193504  https://news.gmw.cn/2022-03/23/content_35605227.htm
+中国尊  528.0 m  https://www.openstreetmap.org/way/599547918  OSM height
+泰康集团大厦  223.4 m  https://www.openstreetmap.org/way/764434360  https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Beijing
+中国人寿金融中心  188 m  https://www.openstreetmap.org/way/764434361  https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Beijing
+国贸三期B  295.6 m  https://www.openstreetmap.org/way/916885302  https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Beijing
+北京奥林匹克塔  264.8 m  https://www.openstreetmap.org/way/962658730  https://zh.wikipedia.org/wiki/北京奥林匹克塔
